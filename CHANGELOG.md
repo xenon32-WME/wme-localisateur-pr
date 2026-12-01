@@ -1,5 +1,18 @@
 # Historique — édition France
 
+## 1.3.0 — 2026-12-01
+
+### Nouveautés depuis la 1.2.7
+
+- Le calque **Axe IGN** affiche une route entière ou la portion comprise entre deux PR, dans les onglets Cxx, Dxx, Nxx, Axx et Interco / métro. La carte conserve son centre et son zoom.
+- Les traits pleins suivent les géométries de la BD TOPO®. Lorsqu’on peut déterminer où l’axe reprend après une coupure, une liaison indicative en pointillés ou en tirets relie les sections. Couleur, largeur et opacité se règlent séparément pour les deux types de trait.
+- Les voies communales numérotées se recherchent par département et commune (nom ou code INSEE). Le tracé entier est accessible avec les deux champs PR vides. Un avertissement rappelle la couverture limitée et la fiabilité variable des données communales.
+- Pour une plage de PR sur Axx et Nxx, la chaussée et, si nécessaire, le département permettent de lever une ambiguïté. Pour les axes intercommunaux ou métropolitains, le choix du gestionnaire distingue les routes portant le même numéro.
+- Dans les cinq onglets, les champs précèdent les actions. On peut localiser, filtrer les PR de l’axe, tracer l’axe entier ou tracer entre deux PR. Les boutons s’activent selon la saisie. Dans Dxx, la recherche depuis un texte se trouve juste au-dessus.
+- Le résultat du tracé indique les dates de modification disponibles dans la BD TOPO®. Le calque réutilise les communes déjà chargées et limite les traitements répétés lors du filtrage des PR.
+- La création facultative d’une note vérifie le droit d’édition dans WME. Une note sans expiration est créée en une seule opération, avec protection contre le double clic. L’éditeur garde la main sur l’enregistrement.
+- Nettoyage des anciens libellés de connexion en français et en anglais, dont « Clé publique / anon », signalés lors de l’audit de la 1.2.7.
+
 ## 1.2.7 — 2026-11-21
 
 - Édition dédiée à la France : source routière unique, WFS officiel IGN ; retrait des fournisseurs et traitements hors périmètre français, de leurs permissions réseau et des documents associés.

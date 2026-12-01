@@ -1,6 +1,6 @@
 # WME Localisateur de PR France
 
-Version 1.2.7, dédiée à la France. Lire README.md, CONTRIBUTING.md et les documents concernés avant modification.
+Version 1.3.0, dédiée à la France. Lire README.md, CONTRIBUTING.md et les documents concernés avant modification.
 
 Le dépôt public officiel et durable est `xenon32-WME/wme-localisateur-pr`. Toutes les corrections et améliorations futures doivent y être regroupées. Ne pas créer de dépôt parallèle ou de dépôt par version. Travailler sur une branche dédiée, puis ouvrir une pull request vers `main`. Livrer une archive ZIP avec le code, la documentation et les contrôles correspondants.
 

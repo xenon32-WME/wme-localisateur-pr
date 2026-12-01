@@ -39,6 +39,7 @@ let extent = [-0.05,-0.05,0.05,0.05];
 let selectedIds = [1];
 let lastCommentOptions = null;
 let commentUpdated = 0;
+let editingAllowed = true;
 const layerActions=[];
 const mockSdk = {
  Events: { on: ({eventName}) => {tick('events.on.'+eventName);}, once:()=>Promise.resolve() },
@@ -51,7 +52,7 @@ const mockSdk = {
      updateComment:W('comment.update',()=>{commentUpdated+=1;return true;})
    },
  },
- Editing: { getSelection: W('editing.getSelection', ()=>({objectType:'segment',ids:selectedIds})), setSelection:W('editing.setSelection') },
+ Editing: { isEditingAllowed: W('editing.allowed',()=>editingAllowed), getSelection: W('editing.getSelection', ()=>({objectType:'segment',ids:selectedIds})), setSelection:W('editing.setSelection') },
  LayerSwitcher: {
    addLayerCheckbox:W('switcher.add'),setLayerCheckboxChecked:W('switcher.checked')
  },
@@ -112,16 +113,24 @@ const pr = (num,offset) => ({axis:'D933',number:num,coordinate:[metersToLon(offs
  const chosen=await T.applyAutomaticResultSelection([result],null);
  assert.deepEqual(Array.from(chosen),[2], 'automatic selection waits SDK');
  T.setLatestResult({results:[result]});
+ mockUi.mapCommentEditor.hidden = false;
+ editingAllowed = false;
+ await T.createMapCommentFromResult();
+ assert.equal(calls.has('comment.add'),false,'read-only WME must not receive addComment');
+ editingAllowed = true;
  await T.createMapCommentFromResult();
  assert.equal(calls.get('comment.add'),1,'one map comment added');
  assert.equal(commentUpdated,0,'no second write for normal expiry');
  assert.equal(mockUi.mapCommentCreate.disabled,false,'button restored');
  assert.equal(lastCommentOptions.subject, 'D933 PR 50+040');
- // Non-expiring notes: keep the existing second explicit update in dev4.
+ // The async SDK accepts a null expiration at creation, including for a double click.
  mockUi.mapCommentExpiration.value='none';
  T.setLatestResult({results:[result]});
- await T.createMapCommentFromResult();
- assert.equal(commentUpdated,1,'non-expiring comment update is awaited');
+ mockUi.mapCommentEditor.hidden = false;
+ await Promise.all([T.createMapCommentFromResult(),T.createMapCommentFromResult()]);
+ assert.equal(calls.get('comment.add'),2,'one additional note for two simultaneous attempts');
+ assert.equal(commentUpdated,0,'no follow-up edit');
+ assert.equal(lastCommentOptions.endDate,null);
  await T.moveMapAndWait([result.point]);
  assert((calls.get('map.setMapCenter')||0)>=1,'recenter awaited');
  T.invalidate();
