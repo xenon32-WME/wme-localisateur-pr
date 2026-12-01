@@ -32,5 +32,9 @@ const t=harness(o=>{calls.push(o);assert(replies.length);o.onload({status:200,re
  const installation=local.getGreasyForkInstallationInfo();assert.equal(installation.metaUrl,'');assert(installation.pageUrl.includes('590425'));
  assert(!source.includes('const IS_DEV_BUILD'));
  assert(!source.includes('IGN_BDTOPO_IMPORT_EDITION'));
+ // These bilingual labels belonged to the retired database connection form.
+ for (const key of ['projectUrl', 'publicKey', 'secretWarning', 'saveAndTest', 'dataConnection', 'integratedConnection']) {
+  assert.doesNotMatch(source, new RegExp('\\b' + key + '\\s*:'), 'Obsolete connection label: ' + key);
+ }
  console.log('Audit sources: official dates, missing dates, two languages, author correction labels PASS');
 })().catch(e=>{console.error(e);process.exitCode=1});

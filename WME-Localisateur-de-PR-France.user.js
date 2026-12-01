@@ -3,8 +3,8 @@
 // @homepageURL  https://github.com/xenon32-WME/wme-localisateur-pr
 // @supportURL   https://github.com/xenon32-WME/wme-localisateur-pr/issues
 // @namespace    https://www.waze.com/
-// @version      1.2.7
-// @description  Localisation de points de repère et de zones en France dans WME. Source officielle IGN.
+// @version      1.3.0
+// @description  Localise les PR et affiche les axes IGN BD TOPO. Envoie à la Géoplateforme les critères de recherche et, si le calque PR est activé, l’emprise de la carte. Création facultative d’une note, à enregistrer par l’éditeur. Vérification de version sur GreasyFork pour les installations publiques compatibles.
 // @author       Xenon32 / OpenAI
 // @license      MIT
 // @icon         data:image/png;base64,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
@@ -29,8 +29,8 @@
 
     const SCRIPT_ID = "wme_localisateur_pr_fr";
     const SCRIPT_NAME = "Localisateur de PR France";
-    const VERSION = "1.2.7";
-    const BUILD_ID = "20261121-france-only-1.2.7";
+    const VERSION = "1.3.0";
+    const BUILD_ID = "20261201-ign-axis-1.3.0";
     const SCRIPT_ICON_DATA_URI = "data:image/png;base64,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";
     const RESULT_LAYER = "wme_localisateur_pr_result";
     const RESULT_CHECKBOX = "Localisateur PR — résultat";
@@ -63,6 +63,13 @@
     const OPEN_LICENSE_URL = "https://www.data.gouv.fr/pages/legal/licences/etalab-2-0";
     const IGN_WFS_URL = "https://data.geopf.fr/wfs/ows";
     const IGN_PR_LAYER = "BDTOPO_V3:point_de_repere";
+    const IGN_ROAD_SEGMENTS = "BDTOPO_V3:troncon_de_route";
+    const IGN_COMMUNES = "BDTOPO_V3:commune";
+    const IGN_NUMBERED_ROADS = "BDTOPO_V3:route_numerotee_ou_nommee";
+    const IGN_SECTIONS = "BDTOPO_V3:section_de_points_de_repere";
+    const IGN_AXIS_LAYER = "wme_localisateur_pr_ign_road_axis";
+    const IGN_AXIS_CHECKBOX = "Localisateur PR — axe IGN";
+    const IGN_AXIS_COLOR = "#3D85C6";
     const IGN_POINT_TYPES = "type_de_pr IN ('PR','PR0','PRF','DS','FS')";
     const IGN_VISIBLE_TYPES = "type_de_pr IN ('PR','PR0','PRF')";
     // Same scope as the existing intercommunal tab: references outside A/N/D.
@@ -211,6 +218,13 @@
     });
     const NATIONAL_MOTORWAY_DESTINATION_COUNT = Object.keys(NATIONAL_MOTORWAY_DESTINATIONS).length;
     const APPEARANCE_DEFAULTS = Object.freeze({
+        ignAxisColor: IGN_AXIS_COLOR,
+        ignAxisWidth: 4,
+        ignAxisOpacity: 0.9,
+        ignGapColor: IGN_AXIS_COLOR,
+        ignGapWidth: 3,
+        ignGapOpacity: 0.9,
+        ignGapPattern: "dot",
         resultTargetColor: "#ff3b30",
         resultPathColor: "#00a8a8",
         resultZoneColor: "#ff8a00",
@@ -372,6 +386,13 @@
                 ? source.resultLabelStyle
                 : APPEARANCE_DEFAULTS.resultLabelStyle;
             return {
+                ignAxisColor: color("ignAxisColor"),
+                ignAxisWidth: number("ignAxisWidth", 1, 12),
+                ignAxisOpacity: number("ignAxisOpacity", 0, 1, 0.05),
+                ignGapColor: color("ignGapColor"),
+                ignGapWidth: number("ignGapWidth", 1, 12),
+                ignGapOpacity: number("ignGapOpacity", 0, 1, 0.05),
+                ignGapPattern: source.ignGapPattern === "dash" ? "dash" : APPEARANCE_DEFAULTS.ignGapPattern,
                 resultTargetColor: color("resultTargetColor"),
                 resultPathColor: color("resultPathColor"),
                 resultZoneColor: color("resultZoneColor"),
@@ -549,9 +570,9 @@
             return result;
         }
 
-        function projectPointToPolyline(point, rawCoordinates) {
+        function projectPointToPolyline(point, rawCoordinates, preparedMetrics = null) {
             if (!isFiniteCoordinate(point)) return null;
-            const metrics = polylineMetrics(rawCoordinates);
+            const metrics = preparedMetrics || polylineMetrics(rawCoordinates);
             if (metrics.coordinates.length < 2) return null;
 
             const latitudeOrigin = toRadians(Number(point[1]));
@@ -3431,6 +3452,12 @@
 
     let ui;
     let latestResult = null;
+    let ignAxisCache = {};
+    let ignAxisMapReady = false;
+    let ignAxisCheckboxReady = false;
+    let ignAxisVisibilityRevision = 0;
+    let ignAxisQueue = Promise.resolve();
+    let ignAxisRequest = null;
     let selectionEventBound = false;
     let layerCheckboxBound = false;
     let prIndexMapEventsBound = false;
@@ -3452,12 +3479,16 @@
     const prIndexRequestsInFlight = new Map();
     let prIndexCache = null;
     let prIndexAxisFilter = null;
+    let municipalIndexCache = {};
     let prIndexRenderedLayoutKey = "";
     let prIndexRenderedFeatureKey = "";
     let appearanceSettings = Core.normalizeAppearanceSettings();
     let motorwayDestinationOverrides = {};
     let displayMode = "sidebar";
     let searchRouteType = "D";
+    let searchInputRevision = 0;
+    let filterApplyRevision = 0;
+    let otherPrValues = ["", ""];
     let currentLanguage = "fr";
     let intercommunalManagersLoaded = false;
     let intercommunalManagers = [];
@@ -3478,6 +3509,36 @@
     const UI_TRANSLATIONS = Object.freeze({
         fr: Object.freeze({
             title: "Localisateur de PR",
+            axisDepartment: "Département du tracé entre PR (facultatif)", axisAll: "Tous", axisManager: "Choisissez le gestionnaire de cet axe.",
+            axisInterco: "Interco", intercoTitle: "Routes intercommunales et métropolitaines",
+            communeLabel: "Commune", communePlaceholder: "Nom ou code INSEE", communeHelp: "Sans PR, la recherche centre la carte sur la voie de la commune choisie.",
+            communeWarning: "La BD TOPO recense peu de voies communales numérotées. Tracés et PR peuvent être incomplets ou imprécis. Vérifiez-les auprès de la commune avant édition.",
+            communeRequired: "Renseignez la commune de cette voie.", communeUnknown: "Commune introuvable dans le département choisi. Saisissez son nom ou son code INSEE.",
+            communeAmbiguous: "Plusieurs communes correspondent. Choisissez un code INSEE dans la liste.",
+            communeRoadMissing: "Aucun tronçon identifié pour cette voie dans la commune choisie. La couverture IGN des Cxx est partielle.",
+            communePrMissing: "Aucun repère IGN correspondant sur la voie de cette commune. « Tracer l’axe entier » permet d’afficher le tracé disponible.",
+            communePathMissing: "Le repérage IGN ne permet pas de confirmer ce parcours sur la voie de cette commune.",
+            communeFirst: "Premier PR (facultatif)", communeSecond: "Deuxième PR (facultatif)", communeFirstMissing: "Renseignez le premier PR ou effacez le deuxième pour afficher l’axe entier.",
+            communeAxisInvalid: "Saisissez un numéro de voie communale, par exemple C1 ou VC12.", intercoHelp: "Choisissez le gestionnaire puis la référence de l’axe IGN. La route entière peut être disponible même en l’absence de PR.", axisNationalAmbiguous: "Plusieurs parcours correspondent. Précisez le département des PR ou la chaussée.",
+            axisBoth: "Toutes les chaussées", axisSide1: "Sens 1", axisSide2: "Sens 2",
+            modeLocate: "Localiser", modeWhole: "Tracer l’axe entier", modeRange: "Tracer entre deux PR",
+            needAxis: "Renseignez le numéro de l’axe.", needDepartment: "Choisissez un département.",
+            needFirst: "Ajoutez un premier PR pour localiser un repère.", needSecond: "Ajoutez un deuxième PR pour tracer une portion.",
+            badPr: "Format des PR : 65+352 ou 65+1350.", needSide: "Choisissez une chaussée pour utiliser les PR.",
+            busySearch: "Recherche en cours…", filterActive: "Filtre actif", layerOff: "calque PR masqué", prLayerTools: "Calque des points repères",
+            traceHelp: "Le tracé BD TOPO s’affiche sans déplacer la carte.",
+            axisGeometryError: "Géométrie IGN inexploitable.",
+            axisMissing: "Aucun tronçon IGN pour cet axe dans le périmètre choisi.",
+            axisNoSection: "Aucune section de repérage IGN pour cet axe dans le périmètre choisi.",
+            axisMarkerMissing: "repère introuvable sur la chaussée demandée.",
+            axisAmbiguous: "Parcours ambigu. Vérifiez la chaussée dans le champ « Chaussée / sens ».",
+            axisOutside: "Les données IGN ne permettent pas de situer les deux bornes sur les sections disponibles.",
+            axisEmptyRange: "Les deux positions coïncident.",
+            axisGaps: "Liaisons indicatives",
+            axisOrderMissing: "Tracé chargé. L’ordre des parties disjointes n’a pas pu être établi.",
+            axisLoaded: "Calque chargé",
+            axisLoading: "Chargement IGN…",
+            axisTwoPr: "Renseignez le premier et le deuxième PR, par exemple 42+300 et 44+100.",
             prStartupTitle: "Chargement du calque PR",
             prStartupMessage: "Au démarrage, le chargement du calque PR peut prendre un peu de temps selon le nombre de scripts actifs.",
             prStartupHide: "Ne plus afficher ce message",
@@ -3487,38 +3548,66 @@
             detach: "Détacher",
             attach: "Rattacher",
             language: "Langue",
-            selectionEmpty: "Segment sélectionné : facultatif",
             department: "Département",
             manager: "Gestionnaire / territoire",
             axisFR: "Axe",
             side: "Chaussée / sens — facultatif",
-            sideRequired: "Chaussée / sens — obligatoire",
-            firstPr: "Premier PR — obligatoire",
-            secondPr: "Deuxième PR — facultatif",
+            sideRequired: "Chaussée / sens pour les PR",
+            firstPr: "Premier PR",
+            secondPr: "Deuxième PR",
             textSearch: "Recherche depuis un texte",
             textSearchPlaceholder: "Ex. D1084 — travaux du PR 35+250 au PR 37+1350",
             textSearchAction: "Analyser et rechercher",
             sourceInfoTitle: "Sources et confidentialité",
-            franceSourceInfo: "France : IGN BD TOPO® v3 — classe Point de repère, consultée directement sur le WFS officiel data.geopf.fr. Licence Ouverte Etalab 2.0, © IGN. Les coordonnées source ne sont pas modifiées. A40 (01), PR 120 à 122 et positions intermédiaires entre 119 et 123 : le calque, la localisation et les notes utilisent une position corrigée, estimée sur WME ; les coordonnées IGN d’origine restent consultables dans le détail des résultats. Les positions intermédiaires et projections WME sont calculées localement. Ce script n’est pas un service officiel IGN.",
+            franceSourceInfo: "France : IGN BD TOPO® v3 — points de repère, tronçons routiers et sections de repérage, consultés directement sur le WFS officiel data.geopf.fr. Licence Ouverte Etalab 2.0, © IGN. Les coordonnées source ne sont pas modifiées. A40 (01), PR 120 à 122 et positions intermédiaires entre 119 et 123 : le calque, la localisation et les notes utilisent une position corrigée, estimée sur WME ; les coordonnées IGN d’origine restent consultables dans le détail des résultats. Les positions intermédiaires et projections WME sont calculées localement. Ce script n’est pas un service officiel IGN.",
             sourceServerInfo: "Données routières : API officielle IGN, consultée directement. Les requêtes transmettent les critères de recherche ou l’emprise cartographique, sans pseudonyme Waze ni identifiant d’objet WME.",
             connectionPrivacyInfo: "Connexion : l’IGN reçoit l’adresse IP et les critères utiles dans les URL HTTPS. Les requêtes omettent les cookies et refusent les redirections. L’IGN peut conserver des journaux selon ses propres règles.",
             localPrivacyInfo: "Stockage local : Tampermonkey conserve les préférences du panneau, des calques, de la langue et le cache de vérification de version. Le Localisateur ne conserve pas d’historique de recherches. Ses requêtes externes n’envoient pas de cookies. Une recherche de mise à jour GreasyFork est possible uniquement depuis une installation associée à une URL GreasyFork reconnue, au plus une fois toutes les 24 heures. La création d’une note de carte WME exige une action de votre part.",
             sourceIgnLink: "Source officielle IGN — BD TOPO®",
             sourceLicenseLink: "Licence Ouverte 2.0",
-            autoSelect: "Sélectionner automatiquement le segment du PR ou tous les segments de la zone",
-            filterAxis: "Afficher uniquement cet axe",
+            autoSelect: "Sélectionner les segments WME trouvés",
+            filterAxis: "Afficher uniquement les PR de cet axe",
             filterAll: "Afficher tous les PR",
             locate: "Rechercher et localiser",
             addNote: "Ajouter une note",
             copyPermalink: "Copier le permalink",
             openPermalink: "Ouvrir le permalink",
             clearResult: "Vider le résultat",
-            franceHelp: "Le sens permet de forcer une chaussée ; sinon la branche cohérente la plus proche est choisie. Le deuxième PR permet d’afficher une zone sur le même axe. Les PR doivent être saisis au format 52+000 ou 60+007.",
-            motorwayHelp: "Autoroutes Axx : choisissez le sens de circulation (Sens 1 par défaut ou Sens 2). Le choix est obligatoire et conservé pendant la recherche. Les PR doivent être saisis au format 52+000 ou 60+007.",
-            franceStatus: "Choisissez le type de route, l’axe et le premier PR.",
+            franceHelp: "Saisissez un PR (ex. 52+000) ou deux PR pour localiser une zone.",
+            motorwayHelp: "Choisissez la chaussée, puis saisissez un PR (ex. 52+000) ou deux PR pour une zone.",
         }),
         en: Object.freeze({
             title: "PR Locator",
+            axisDepartment: "Department for a PR range (optional)", axisAll: "All", axisManager: "Choose the manager of this road.",
+            axisInterco: "Interco", intercoTitle: "Intermunicipal and metropolitan roads",
+            communeLabel: "Municipality", communePlaceholder: "Name or INSEE code", communeHelp: "Leave both PRs empty to centre the map on the road in the selected municipality.",
+            communeWarning: "BD TOPO lists few numbered municipal roads. Routes and PRs may be incomplete or inaccurate. Check with the municipality before editing.",
+            communeRequired: "Enter the municipality for this road.", communeUnknown: "Municipality not found in the selected department. Enter its name or INSEE code.",
+            communeAmbiguous: "Several municipalities match. Select an INSEE code from the list.",
+            communeRoadMissing: "No matching road segment in this municipality. IGN coverage of municipal roads is partial.",
+            communePrMissing: "No matching IGN reference marker on this road in the selected municipality. Choose Trace whole road to display the available geometry.",
+            communePathMissing: "The IGN reference data cannot confirm this path on the road in the selected municipality.",
+            communeFirst: "First PR (optional)", communeSecond: "Second PR (optional)", communeFirstMissing: "Enter the first PR or clear the second to display the whole road.",
+            communeAxisInvalid: "Enter a municipal road number, for example C1 or VC12.", intercoHelp: "Choose the manager and the IGN road reference. The whole road may be available even when it has no PRs.", axisNationalAmbiguous: "Multiple routes match. Select a PR department or carriageway.",
+            axisBoth: "All carriageways", axisSide1: "Direction 1", axisSide2: "Direction 2",
+            modeLocate: "Locate", modeWhole: "Trace whole road", modeRange: "Trace between PRs",
+            needAxis: "Enter the road reference.", needDepartment: "Select a department.",
+            needFirst: "Add a first PR to locate a marker.", needSecond: "Add a second PR to trace a section.",
+            badPr: "PR format: 65+352 or 65+1350.", needSide: "Choose a carriageway to use the PRs.",
+            busySearch: "Search in progress…", filterActive: "Active filter", layerOff: "PR layer hidden", prLayerTools: "Reference marker layer",
+            traceHelp: "The BD TOPO line is displayed without moving the map.",
+            axisGeometryError: "Invalid IGN geometry.",
+            axisMissing: "No IGN road segment matches this road in the selected area.",
+            axisNoSection: "No IGN reference section is available for this road in the selected area.",
+            axisMarkerMissing: "reference marker unavailable on this carriageway.",
+            axisAmbiguous: "Ambiguous route. Check the Carriageway / direction field.",
+            axisOutside: "The IGN sections do not locate both endpoints unambiguously.",
+            axisEmptyRange: "The endpoints coincide.",
+            axisGaps: "Indicative links",
+            axisOrderMissing: "Road loaded. The order of disconnected parts could not be established.",
+            axisLoaded: "Layer loaded",
+            axisLoading: "Loading IGN data…",
+            axisTwoPr: "Enter both PRs, for example 42+300 and 44+100.",
             prStartupTitle: "Loading the PR layer",
             prStartupMessage: "When WME starts, the PR layer may take a little longer to load depending on how many scripts are active.",
             prStartupHide: "Don’t show this message again",
@@ -3528,26 +3617,25 @@
             detach: "Detach",
             attach: "Attach",
             language: "Language",
-            selectionEmpty: "Selected segment: optional",
             department: "Department",
             manager: "Manager / territory",
             axisFR: "Road",
             side: "Carriageway / direction — optional",
-            sideRequired: "Carriageway / direction — required",
-            firstPr: "First PR — required",
-            secondPr: "Second PR — optional",
+            sideRequired: "Carriageway for PRs",
+            firstPr: "First PR",
+            secondPr: "Second PR",
             textSearch: "Search from text",
             textSearchPlaceholder: "E.g. D1084 — works from PR 35+250 to PR 37+800",
             textSearchAction: "Parse and search",
             sourceInfoTitle: "Sources and privacy",
-            franceSourceInfo: "France: IGN BD TOPO® v3 reference points, read directly from the official data.geopf.fr WFS. Etalab Open Licence 2.0, © IGN. Source coordinates are not modified. A40 (01), PR 120 to 122 and intermediate positions between 119 and 123: the layer, location results and map notes use a corrected position estimated on WME; the original IGN coordinates remain available in the result details. Intermediate positions and WME projections are calculated locally. This script is not an official IGN service.",
+            franceSourceInfo: "France: IGN BD TOPO® v3 reference points, road segments and reference sections, read directly from the official data.geopf.fr WFS. Etalab Open Licence 2.0, © IGN. Source coordinates are not modified. A40 (01), PR 120 to 122 and intermediate positions between 119 and 123: the layer, location results and map notes use a corrected position estimated on WME; the original IGN coordinates remain available in the result details. Intermediate positions and WME projections are calculated locally. This script is not an official IGN service.",
             sourceServerInfo: "Road data: direct access to the official IGN API. Requests contain search criteria or map bounds, without Waze usernames or WME object IDs.",
             connectionPrivacyInfo: "Connection: IGN receives the IP address and required criteria in HTTPS URLs. Cookies are omitted and redirects rejected. IGN may retain logs under its own policies.",
             localPrivacyInfo: "Local storage: Tampermonkey stores panel, layer and language preferences and the version-check cache. The Locator does not maintain a search history. External requests do not send cookies. GreasyFork updates are checked only when the installation has a recognized GreasyFork URL, at most once every 24 hours. WME map notes are created only on user action.",
             sourceIgnLink: "Official IGN source — BD TOPO®",
             sourceLicenseLink: "Open Licence 2.0",
-            autoSelect: "Automatically select the PR segment or all segments in the zone",
-            filterAxis: "Show only this road",
+            autoSelect: "Select the matching WME segments",
+            filterAxis: "Show only PRs on this road",
             filterAll: "Show all PRs",
             locate: "Search and locate",
             addNote: "Add map note",
@@ -3555,8 +3643,7 @@
             openPermalink: "Open permalink",
             clearResult: "Clear result",
             franceHelp: "Direction can force a carriageway; otherwise the nearest coherent branch is chosen. A second PR displays a zone on the same road.",
-            motorwayHelp: "Axx motorways: select a direction (Direction 1 by default or Direction 2). A direction is required and remains selected during the search.",
-            franceStatus: "Choose the road type, road and first PR.",
+            motorwayHelp: "Choose a carriageway, then enter one PR (e.g. 52+000) or two PRs for a range.",
         }),
     });
 
@@ -3566,6 +3653,8 @@
             interface: "Interface", panelDisplay: "Affichage du panneau", displayMode: "Mode d’affichage",
             sidebar: "Panneau latéral WME", floating: "Fenêtre flottante",
             floatingHelp: "La fenêtre flottante est déplaçable et redimensionnable. Sa position et sa taille sont mémorisées.",
+            ignAxisSettings: "Tracé des axes IGN", ignAxisOfficial: "Tracé IGN", ignAxisGap: "Liaisons entre sections",
+            lineColor: "Couleur", linePattern: "Motif", dotted: "Pointillés", dashed: "Tirets",
             searchResult: "Résultat de recherche", onMap: "Sur la carte", targetMarker: "Repère ciblé",
             originPr: "PR entier d’origine", calculatedPath: "Trajet calculé", zoneBetween: "Zone entre deux PR",
             markerSize: "Taille du repère", lineWidth: "Épaisseur du tracé", opacity: "Opacité",
@@ -3587,10 +3676,8 @@
             referenceHelp: "Référentiel national intégré : {count} couples axe/scope, version {version}. Les anneaux et branches sans destination unique affichent seulement le numéro.",
             localOverrides: "Surcharges locales des destinations",
             overrideHelp: "Facultatif : Axe[@département] | destination Sens 1 | destination Sens 2. Une surcharge remplace le référentiel national.",
-            saveDisplay: "Enregistrer l’affichage", defaults: "Valeurs d’origine", dataConnection: "Connexion aux données",
-            integratedConnection: "Connexion intégrée au script : aucune URL ni clé à saisir.", projectUrl: "URL du projet",
-            publicKey: "Clé publique / anon", secretWarning: "Toute clé secrète/service_role est refusée : elle doit rester réservée à l’importeur hors de WME.",
-            saveAndTest: "Enregistrer et tester", savedStatus: "Personnalisation enregistrée et appliquée.", resetStatus: "Personnalisation réinitialisée aux valeurs d’origine.",
+            saveDisplay: "Enregistrer l’affichage", defaults: "Valeurs d’origine",
+            savedStatus: "Personnalisation enregistrée et appliquée.", resetStatus: "Personnalisation réinitialisée aux valeurs d’origine.",
             openCustomization: "Ouvrir le panneau de personnalisation", closeCustomization: "Revenir au localisateur"
         }),
         en: Object.freeze({
@@ -3598,6 +3685,8 @@
             interface: "Interface", panelDisplay: "Panel display", displayMode: "Display mode",
             sidebar: "WME sidebar", floating: "Floating window",
             floatingHelp: "The floating window can be moved and resized. Its position and size are saved.",
+            ignAxisSettings: "IGN road lines", ignAxisOfficial: "IGN road geometry", ignAxisGap: "Links between sections",
+            lineColor: "Color", linePattern: "Pattern", dotted: "Dots", dashed: "Dashes",
             searchResult: "Search result", onMap: "On the map", targetMarker: "Target marker",
             originPr: "Origin whole PR", calculatedPath: "Calculated path", zoneBetween: "Zone between two PRs",
             markerSize: "Marker size", lineWidth: "Path width", opacity: "Opacity",
@@ -3619,10 +3708,8 @@
             referenceHelp: "Built-in national reference: {count} road/scope pairs, version {version}. Rings and branches without one unique destination display only the road number.",
             localOverrides: "Local destination overrides",
             overrideHelp: "Optional: Road[@department] | Direction 1 destination | Direction 2 destination. A local override replaces the national reference.",
-            saveDisplay: "Save display", defaults: "Default values", dataConnection: "Data connection",
-            integratedConnection: "Connection built into the script: no URL or key needs to be entered.", projectUrl: "Project URL",
-            publicKey: "Public / anon key", secretWarning: "Secret/service_role keys are rejected: they must remain reserved for the importer outside WME.",
-            saveAndTest: "Save and test", savedStatus: "Customization saved and applied.", resetStatus: "Customization reset to default values.",
+            saveDisplay: "Save display", defaults: "Default values",
+            savedStatus: "Customization saved and applied.", resetStatus: "Customization reset to default values.",
             openCustomization: "Open customization panel", closeCustomization: "Return to locator"
         }),
     });
@@ -3647,6 +3734,9 @@
         if (!ui?.tabPane) return;
         const q = (selector) => ui.tabPane.querySelector(selector);
         const details = [...ui.customizationPanel.querySelectorAll(':scope > details')];
+        for (const label of ui.ignAxisSettings.querySelectorAll("[data-ign-axis-i18n]")) {
+            label.textContent = ctr(label.dataset.ignAxisI18n);
+        }
         const interfaceDetails = q('.wme-pr-settings-theme-interface');
         const resultDetails = q('.wme-pr-settings-theme-result');
         const indexDetails = q('.wme-pr-settings-theme-index');
@@ -3783,16 +3873,26 @@
         setLabelText(ui.departmentField, tr("department"));
         setLabelText(ui.managerField, tr("manager"));
         setLabelText(ui.axisField, tr("axisFR"));
-        setLabelText(ui.sideField, tr(searchRouteType === "A" ? "sideRequired" : "side"));
-        setLabelText(ui.prField, tr("firstPr"));
-        setLabelText(ui.pr2Field, tr("secondPr"));
         if (ui.textSearchLabel) ui.textSearchLabel.textContent = tr("textSearch");
         if (ui.textSearchInput) ui.textSearchInput.placeholder = tr("textSearchPlaceholder");
         if (ui.textSearchAction) ui.textSearchAction.textContent = tr("textSearchAction");
         if (ui.autoSelectLabel) ui.autoSelectLabel.lastChild.textContent = ` ${tr("autoSelect")}`;
-        if (ui.axisFilterApply) ui.axisFilterApply.textContent = tr("filterAxis");
+        for (const label of ui.searchPanel?.querySelectorAll("[data-pr-form-label]") || []) {
+            label.textContent = tr(label.dataset.prFormLabel);
+        }
+        setLabelText(ui.ignAxisDepartmentField, tr("axisDepartment"));
+        if (ui.ignAxisDepartment) ui.ignAxisDepartment.options[0].textContent = tr("axisAll");
+        setLabelText(ui.communeField, tr("communeLabel"));
+        if (ui.commune) ui.commune.placeholder = tr("communePlaceholder");
+        if (ui.communeWarning) ui.communeWarning.textContent = tr("communeWarning");
+        const interco = ui.routeTabs?.find(tab => tab.dataset.routeType === "I");
+        if (interco) {
+            interco.textContent = tr("axisInterco");
+            interco.title = tr("intercoTitle");
+            interco.setAttribute("aria-label", interco.title);
+        }
+        updatePrIndexAxisFilterUi();
         if (ui.axisFilterClear) ui.axisFilterClear.textContent = tr("filterAll");
-        if (ui.locate) ui.locate.textContent = tr("locate");
         if (ui.mapCommentOpen) ui.mapCommentOpen.textContent = tr("addNote");
         if (ui.copy) ui.copy.textContent = tr("copyPermalink");
         if (ui.permalink) ui.permalink.textContent = tr("openPermalink");
@@ -3800,20 +3900,12 @@
         applyCustomizationLanguageUi();
 
         if (ui.routeTabsContainer) ui.routeTabsContainer.hidden = false;
-        if (ui.departmentField) ui.departmentField.hidden = !routeTypeUsesDepartment(searchRouteType);
-        if (ui.managerField) ui.managerField.hidden = !routeTypeUsesManager(searchRouteType);
-        if (ui.sideField) ui.sideField.hidden = false;
-        if (ui.axisFilterActions) ui.axisFilterActions.hidden = false;
-        if (ui.pr2Field) ui.pr2Field.hidden = false;
-        if (ui.textSearchBlock) ui.textSearchBlock.hidden = searchRouteType !== "D";
-        if (ui.autoSelectLabel) ui.autoSelectLabel.hidden = false;
         if (ui.axis) {
-            ui.axis.placeholder = { D: "D62", N: "N79", A: "A40", I: "M7" }[searchRouteType] || "D62";
+            ui.axis.placeholder = { C: "C1", D: "D62", N: "N79", A: "A40", I: "M7" }[searchRouteType] || "D62";
             ui.axis.setAttribute("list", searchRouteType === "I" ? "wme-pr-intercommunal-axis-list" : "");
         }
-        if (ui.searchHelp) ui.searchHelp.textContent = searchRouteType === "A" ? tr("motorwayHelp") : tr("franceHelp");
+        updateSearchForm();
         if (ui.language) ui.language.value = currentLanguage;
-        if (ui.status && !locateInProgress) setStatus(tr("franceStatus"), "info");
     }
 
 
@@ -3833,33 +3925,53 @@
         applyLanguageUi();
     }
 
-    let lastFranceSourcePoints = [];
+    let lastPrDates = null;
     function sourceUiText(fr, en) { return currentLanguage === "en" ? en : fr; }
     function authorCorrectionBadge() {
         return currentLanguage === "en" ? ["AUTHOR", "CORRECTION"] : ["CORRECTION", "DE L’AUTEUR"];
     }
-    function franceSourceSummary(points) {
-        const dates = [...new Set((points || []).map(point => point?.sourceUpdatedAt)
-            .filter(value => value && Number.isFinite(Date.parse(value)))
-            .map(value => new Date(value).toISOString().slice(0, 10)))].sort();
-        const missing = (points || []).filter(point => !point?.sourceUpdatedAt || !Number.isFinite(Date.parse(point.sourceUpdatedAt))).length;
-        const value = dates.length ? (dates[0] === dates.at(-1) ? dates[0] : `${dates[0]} → ${dates.at(-1)}`)
-            : sourceUiText("non renseignée", "not provided");
-        return `IGN BD TOPO — Géoplateforme · ${sourceUiText("Mise à jour des objets", "Object updates")} : ${value}`
-            + (missing && dates.length ? ` · ${missing} ${sourceUiText("sans date", "undated")}` : "");
+    function sourceDateRange(records, dateOf) {
+        let first = Infinity, last = -Infinity, missing = 0;
+        for (const record of records) {
+            const raw = dateOf(record);
+            const time = typeof raw === "string" ? Date.parse(raw) : NaN;
+            if (Number.isFinite(time)) {
+                first = Math.min(first, time);
+                last = Math.max(last, time);
+            } else {
+                missing++;
+            }
+        }
+        return { first, last, missing };
     }
+
+    function formatSourceDates(dates) {
+        if (!dates || !Number.isFinite(dates.first)) return sourceUiText("non renseignée", "not provided");
+        const first = new Date(dates.first).toISOString().slice(0, 10);
+        const last = new Date(dates.last).toISOString().slice(0, 10);
+        const range = first === last ? first : first + " → " + last;
+        return range + (dates.missing ? ` · ${dates.missing} ${sourceUiText("sans date", "undated")}` : "");
+    }
+
+    function prSourceAttribution(dates) {
+        return "IGN BD TOPO — Géoplateforme · " + sourceUiText("Mise à jour des objets", "Object updates") + " : " + formatSourceDates(dates);
+    }
+
     function updateSourcePanel() {
-        if (ui?.dataOrigin) ui.dataOrigin.textContent = `${tr("franceSourceInfo")}\n${franceSourceSummary(lastFranceSourcePoints)}`;
+        if (ui?.dataOrigin) ui.dataOrigin.textContent = tr("franceSourceInfo") + "\n" + prSourceAttribution(lastPrDates);
     }
+
     function rememberFranceSourceDates(points) {
-        lastFranceSourcePoints = (points || []).map(point => ({sourceUpdatedAt: point.sourceUpdatedAt}));
+        lastPrDates = sourceDateRange(points || [], point => point?.sourceUpdatedAt);
         updateSourcePanel();
+        return prSourceAttribution(lastPrDates);
     }
 
     function setStatus(message, type = "info") {
         if (!ui?.status) return;
         ui.status.className = `wme-pr-status wme-pr-status-${type}`;
         ui.status.textContent = message;
+        ui.status.hidden = !message;
     }
 
     function setPrIndexStatus(message, type = "info") {
@@ -3979,11 +4091,11 @@
     }
 
     function routeTypeFromAxis(axisValue) {
-        return Core.routeFamilyFromAxis(axisValue);
+        return municipalReference(axisValue) ? "C" : Core.routeFamilyFromAxis(axisValue);
     }
 
     function routeTypeUsesDepartment(routeType = searchRouteType) {
-        return routeType === "D";
+        return routeType === "D" || routeType === "C";
     }
 
     function routeTypeUsesManager(routeType = searchRouteType) {
@@ -3991,6 +4103,11 @@
     }
 
     function normalizeSearchAxis(value, routeType = searchRouteType) {
+        if (routeType === "C") {
+            const axis = municipalReference(value);
+            if (!axis) throw new Error(tr("communeAxisInvalid"));
+            return axis;
+        }
         const axis = routeType === "I"
             ? Core.normalizeIntercommunalAxis(value)
             : Core.normalizeAxis(value);
@@ -4065,6 +4182,7 @@
             return option;
         }));
         if (previous && intercommunalManagers.includes(previous)) ui.manager.value = previous;
+        updateSearchActions();
     }
 
     async function loadIntercommunalManagers() {
@@ -4172,6 +4290,7 @@
             if (currentAxis !== normalizedAxis) return null;
             if (ui?.manager && intercommunalManagers.includes(selected.manager)) {
                 ui.manager.value = selected.manager;
+                updateSearchActions();
                 writeSetting(SETTINGS_INTERCOMMUNAL_MANAGER_KEY, selected.manager);
                 await loadIntercommunalAxes(selected.manager);
                 return selected.manager;
@@ -4190,6 +4309,7 @@
             const saved = ui.manager.value || readSetting(SETTINGS_INTERCOMMUNAL_MANAGER_KEY) || "";
             if (saved && intercommunalManagers.includes(saved)) {
                 ui.manager.value = saved;
+                updateSearchActions();
                 await loadIntercommunalAxes(saved);
             }
             if (!intercommunalManagers.length) {
@@ -4202,10 +4322,91 @@
         }
     }
 
+    function searchScopeIssue() {
+        if (routeTypeUsesDepartment() && !ui.department.value) return "needDepartment";
+        if (routeTypeUsesManager() && !ui.manager.value) return "axisManager";
+        if (searchRouteType === "C" && !ui.commune.value.trim()) return "communeRequired";
+        try {
+            normalizeSearchAxis(ui.axis.value);
+        } catch {
+            return "needAxis";
+        }
+        return "";
+    }
+
+    function searchPrIssue(first, second) {
+        if (searchRouteType === "A" && !ui.side.value) return "needSide";
+        if (!first && second) return "needFirst";
+        try {
+            const start = first && Core.parsePr(first);
+            const end = second && Core.parsePr(second);
+            if (start && end && start.formatted === end.formatted) return "axisEmptyRange";
+        } catch {
+            return "badPr";
+        }
+        return "";
+    }
+
+    function updateSearchActions() {
+        if (!ui?.drawWhole) return;
+        const scope = searchScopeIssue();
+        const first = ui.pr.value.trim();
+        const second = ui.pr2.value.trim();
+        const prIssue = searchPrIssue(first, second);
+        const municipal = searchRouteType === "C";
+        const busy = locateInProgress || Boolean(ignAxisRequest && !ignAxisRequest.signal.aborted);
+        const common = busy ? "busySearch" : scope;
+        const point = prIssue || (!municipal && !first ? "needFirst" : "");
+        const range = prIssue || (!first ? "axisTwoPr" : !second ? "needSecond" : "");
+        for (const [button, reason, label] of [
+            [ui.locate, common || point, "modeLocate"],
+            [ui.drawWhole, common, "traceHelp"],
+            [ui.drawRange, common || range, "traceHelp"],
+            [ui.axisFilterApply, scope, "filterAxis"],
+        ]) {
+            button.disabled = Boolean(reason);
+            button.title = tr(reason || label);
+        }
+        const hint = common || point || (!second ? (municipal && !first ? "communeHelp" : "needSecond") : "traceHelp");
+        ui.searchHelp.textContent = tr(hint);
+        ui.textSearchAction.disabled = busy || !ui.department.value || !ui.textSearchInput.value.trim();
+    }
+
+    function updateSearchForm() {
+        if (!ui?.searchPanel) return;
+        const municipal = searchRouteType === "C";
+        const national = searchRouteType === "A" || searchRouteType === "N";
+        ui.departmentField.hidden = !routeTypeUsesDepartment();
+        ui.managerField.hidden = !routeTypeUsesManager();
+        ui.communeField.hidden = !municipal;
+        ui.commune.required = municipal;
+        ui.communeWarning.hidden = !municipal;
+        ui.textSearchBlock.hidden = searchRouteType !== "D";
+        ui.autoSelectLabel.hidden = municipal;
+        ui.ignAxisDepartmentField.hidden = !national;
+        ui.axisField.classList.toggle("wme-pr-field-wide", municipal || searchRouteType === "I");
+        setLabelText(ui.sideField, tr(searchRouteType === "A" ? "sideRequired" : "side"));
+        setLabelText(ui.prField, tr(municipal ? "communeFirst" : "firstPr"));
+        setLabelText(ui.pr2Field, tr(municipal ? "communeSecond" : "secondPr"));
+        updateSearchActions();
+    }
+
     function setSearchRouteType(routeType, options = {}) {
-        const normalizedType = ["A", "D", "N", "I"].includes(String(routeType || "").toUpperCase())
+        const normalizedType = ["C", "A", "D", "N", "I"].includes(String(routeType || "").toUpperCase())
             ? String(routeType).toUpperCase()
             : "D";
+        if (normalizedType !== searchRouteType) {
+            searchInputRevision++;
+            cancelPendingAxis();
+            if (!locateInProgress) setStatus("");
+        }
+        if (normalizedType !== searchRouteType && (normalizedType === "C" || searchRouteType === "C")) {
+            if (ui?.pr && ui.pr2) {
+                const previous = [ui.pr.value, ui.pr2.value];
+                [ui.pr.value, ui.pr2.value] = otherPrValues;
+                otherPrValues = previous;
+            }
+        }
         searchRouteType = normalizedType;
         writeSetting(SETTINGS_SEARCH_ROUTE_TYPE_KEY, searchRouteType);
         for (const tab of ui?.routeTabs || []) {
@@ -4213,17 +4414,13 @@
             tab.setAttribute("aria-selected", selected ? "true" : "false");
             tab.tabIndex = selected ? 0 : -1;
         }
-        if (ui?.departmentField) ui.departmentField.hidden = !routeTypeUsesDepartment(searchRouteType);
-        if (ui?.managerField) ui.managerField.hidden = !routeTypeUsesManager(searchRouteType);
-        if (ui?.textSearchBlock) ui.textSearchBlock.hidden = searchRouteType !== "D";
-        if (ui?.sideField) setLabelText(ui.sideField, tr(searchRouteType === "A" ? "sideRequired" : "side"));
         if (ui?.axis) {
-            const examples = { D: "D62", N: "N79", A: "A75", I: "M7 / RM6007 / 5B" };
+            const examples = { C: "C1", D: "D62", N: "N79", A: "A75", I: "M7 / RM6007 / 5B" };
             ui.axis.placeholder = examples[searchRouteType] || "D62";
             const currentType = routeTypeFromAxis(ui.axis.value);
             if (!options.preserveAxis && ui.axis.value.trim()) {
                 const shouldClear = searchRouteType === "I"
-                    ? ["A", "D", "N"].includes(currentType)
+                    ? ["C", "A", "D", "N"].includes(currentType)
                     : currentType !== searchRouteType;
                 if (shouldClear) {
                     ui.axis.value = "";
@@ -4232,18 +4429,8 @@
             }
             ui.axis.setAttribute("list", searchRouteType === "I" ? "wme-pr-intercommunal-axis-list" : "");
         }
-        if (ui?.searchHelp) {
-            if (searchRouteType === "D") {
-                ui.searchHelp.textContent = "Le département précise l’index IGN. Le sens permet de forcer une chaussée ; sinon la branche cohérente la plus proche est choisie. Les PR doivent être saisis au format 52+000 ou 60+007.";
-            } else if (searchRouteType === "I") {
-                ui.searchHelp.textContent = "Choisissez d’abord le gestionnaire / territoire puis la référence exacte de l’axe IGN (M7, RM6007, 5B…). La liste ne contient que les territoires pour lesquels des PR hors Axx/Nxx/Dxx sont effectivement disponibles. Les PR doivent être saisis au format 52+000 ou 60+007.";
-            } else if (searchRouteType === "A") {
-                ui.searchHelp.textContent = tr("motorwayHelp");
-            } else {
-                ui.searchHelp.textContent = `La recherche ${searchRouteType}xx est nationale : aucun département n’est à sélectionner. Le sens permet de forcer directement la chaussée. Les PR doivent être saisis au format 52+000 ou 60+007.`;
-            }
-        }
         refreshSearchSideOptions();
+        updateSearchForm();
         if (searchRouteType === "I") void ensureIntercommunalOptions();
     }
 
@@ -4385,6 +4572,7 @@
             ui.pr2.value = parsed.secondPr;
             ui.side.value = "";
             refreshSearchSideOptions(departmentCode);
+            updateSearchActions();
 
             const summary = parsed.secondPr
                 ? `${departmentCode} · ${parsed.axis} · ${parsed.firstPr} → ${parsed.secondPr}`
@@ -4417,9 +4605,11 @@
         if (generation !== selectionSummaryRevision || !ui) return;
         const segmentId = segmentIds[0];
         if (!segmentId) {
-            ui.selection.textContent = "Segment sélectionné : facultatif";
+            ui.selection.textContent = "";
+            ui.selection.hidden = true;
             return;
         }
+        ui.selection.hidden = false;
         if (segmentIds.length > 1) {
             ui.selection.textContent = `${segmentIds.length} segments sélectionnés`;
             return;
@@ -4454,6 +4644,7 @@
         } else if (searchRouteType === "D" && department) {
             applySelectedSegmentDepartment(department);
         }
+        updateSearchActions();
     }
 
     function createSegmentDescriptionCache() {
@@ -4666,9 +4857,9 @@
                 return;
             }
             requestWithoutCookies(request, {
-                method: options.method || "GET",
+                method: "GET",
                 url,
-                headers: { Accept: "text/plain,*/*", ...(options.headers || {}) },
+                headers: { Accept: "text/plain,*/*" },
                 timeout: options.timeout || PR_REQUEST_TIMEOUT_MS,
                 onload: (response) => {
                     if (response.status < 200 || response.status >= 300) {
@@ -4787,10 +4978,9 @@
                 return;
             }
             requestWithoutCookies(request, {
-                method: options.method || "GET",
+                method: "GET",
                 url,
-                headers: { Accept: "application/json", ...(options.headers || {}) },
-                data: options.body,
+                headers: { Accept: "application/json" },
                 ...(options.responseType ? { responseType: options.responseType } : {}),
                 ...(options.nocache ? { nocache: true } : {}),
                 timeout: options.timeout || PR_REQUEST_TIMEOUT_MS,
@@ -5161,14 +5351,17 @@
     async function requestIgnPage({ filter, count = 5000, offset = 0, properties = IGN_PR_PROPERTIES }, options = {}) {
         if (options.signal?.aborted) throw prRequestAbortError();
         const address = new URL(IGN_WFS_URL);
-        // Fixed official destination and layer. No key, proxy, redirect or fallback.
+        const layer = options.layer || IGN_PR_LAYER;
+        if (![IGN_PR_LAYER, IGN_ROAD_SEGMENTS, IGN_SECTIONS, IGN_NUMBERED_ROADS, IGN_COMMUNES].includes(layer)) throw new Error(tr("axisGeometryError"));
+        // Only fixed, official IGN layers share this paginated transport.
         for (const [key, value] of Object.entries({
-            SERVICE: "WFS", VERSION: "2.0.0", REQUEST: "GetFeature", TYPENAMES: IGN_PR_LAYER,
+            SERVICE: "WFS", VERSION: "2.0.0", REQUEST: "GetFeature", TYPENAMES: layer,
             OUTPUTFORMAT: "application/json", SRSNAME: "CRS:84", SORTBY: "cleabs",
             PROPERTYNAME: properties, COUNT: count, STARTINDEX: offset,
             // The locator accepts numbered references. Named-only routes such as
             // "Voie Sacrée" must not invalidate all managers or the whole map view.
-            CQL_FILTER: `(${filter}) AND strMatches(route, '.*[0-9].*') = true`,
+            CQL_FILTER: layer === IGN_PR_LAYER && !options.axisMarkers
+                ? `(${filter}) AND strMatches(route, '.*[0-9].*') = true` : filter,
         })) address.searchParams.set(key, String(value));
         const started = Date.now();
         let startMs = null, headersMs = null;
@@ -5178,7 +5371,7 @@
         });
         try {
             const payload = await requestIgnJson(address.href, {
-                timeout: PR_REQUEST_TIMEOUT_MS, signal: options.signal, rejectRedirects: true,
+                timeout: layer === IGN_PR_LAYER ? PR_REQUEST_TIMEOUT_MS : 60000, signal: options.signal, rejectRedirects: true,
                 onloadstart: () => { if (startMs === null) startMs = Date.now() - started; },
                 onreadystatechange: response => {
                     if (headersMs === null && response.readyState >= 2 && response.status > 0) headersMs = Date.now() - started;
@@ -5258,14 +5451,24 @@
     let ignIntercommunalDirectory = null;
     async function loadIgnIntercommunalDirectory() {
         if (!ignIntercommunalDirectory) {
-            ignIntercommunalDirectory = requestIgnFeatures(
-                `${IGN_INTERCOMMUNAL_FILTER} AND ${IGN_VISIBLE_TYPES}`, {}, "cleabs,route,gestionnaire,geometrie",
-            ).then(features => features.map(feature => {
-                const coordinate = feature.geometry?.coordinates;
-                if (feature.geometry?.type !== "Point" || !Array.isArray(coordinate)
-                    || coordinate.length < 2 || !coordinate.slice(0, 2).every(Number.isFinite)) throw new Error("Territoire IGN invalide.");
-                return { axis: Core.normalizeAxis(feature.properties.route), road_manager: String(feature.properties.gestionnaire || "").trim(), coordinate };
-            }).filter(row => row.road_manager)).catch(error => {
+            const points = requestIgnFeatures(IGN_INTERCOMMUNAL_FILTER + " AND " + IGN_VISIBLE_TYPES, { axisMarkers: true },
+                "cleabs,route,gestionnaire,geometrie");
+            const roads = requestIgnFeatures("type_de_route='Route intercommunale' AND numero IS NOT NULL", { layer: IGN_NUMBERED_ROADS },
+                "cleabs,numero,gestionnaire");
+            ignIntercommunalDirectory = Promise.all([points, roads]).then(([markers, routes]) => {
+                const entries = [];
+                for (const feature of [...markers, ...routes]) {
+                    const { route, numero, gestionnaire } = feature.properties;
+                    let axis;
+                    try { axis = ignIntercoReference(route || numero); } catch { continue; }
+                    if (!gestionnaire) continue;
+                    const coordinate = feature.geometry?.coordinates;
+                    if (route && (feature.geometry?.type !== "Point" || !Array.isArray(coordinate)
+                        || coordinate.length < 2 || !coordinate.slice(0, 2).every(Number.isFinite))) throw new Error("Territoire IGN invalide.");
+                    entries.push({ axis, road_manager: gestionnaire.trim(), coordinate: route ? coordinate : null });
+                }
+                return entries;
+            }).catch(error => {
                 ignIntercommunalDirectory = null;
                 throw error;
             });
@@ -5285,7 +5488,7 @@
             else if (mode === "axes") data = [...new Set(directory.filter(row => row.road_manager === manager).map(row => row.axis))].sort().map(axis => ({ axis }));
             else {
                 const groups = new Map();
-                for (const row of directory.filter(row => row.axis === axis)) {
+                for (const row of directory.filter(row => row.axis === axis && row.coordinate)) {
                     const item = groups.get(row.road_manager) || { road_manager: row.road_manager, longitude: 0, latitude: 0, point_count: 0 };
                     item.longitude += row.coordinate[0]; item.latitude += row.coordinate[1]; item.point_count++;
                     groups.set(row.road_manager, item);
@@ -5507,6 +5710,14 @@
     async function searchPrLayerPoints(bbox, requestContext = prIndexRequestContext(), options = {}) {
         const [minLongitude, minLatitude, maxLongitude, maxLatitude] = Core.normalizeBbox(bbox);
         const filter = requestContext.filter;
+        if (filter?.routeType === "C") {
+            const { axis, commune, departmentCode: department } = filter;
+            const key = JSON.stringify([department, commune.code, axis]);
+            if (municipalIndexCache.key !== key) municipalIndexCache = { key };
+            const points = await readMunicipalData("index", { axis, commune, department }, options.signal, municipalIndexCache);
+            const view = [minLongitude, minLatitude, maxLongitude, maxLatitude];
+            return { points: points.filter(point => pointIsInsideBbox(point, view)), truncated: false };
+        }
         // Les filtres doivent être appliqués sur le serveur AVANT LIMIT/OFFSET.
         // Le filtre WFS France est envoyé avant la pagination, même pour une page vide.
         const response = await requestPrData("bbox", {
@@ -6183,7 +6394,7 @@
     function normalizePrIndexAxisFilter(value) {
         if (!value || typeof value !== "object" || Array.isArray(value)) return null;
         const routeType = String(value.routeType || "").toUpperCase();
-        if (!["A", "D", "N", "I"].includes(routeType)) return null;
+        if (!["C", "A", "D", "N", "I"].includes(routeType)) return null;
         let axis;
         try {
             axis = normalizeSearchAxis(value.axis, routeType);
@@ -6192,12 +6403,18 @@
         }
         let departmentCode = "";
         let manager = "";
-        if (routeType === "D") {
+        if (routeTypeUsesDepartment(routeType)) {
             try {
                 departmentCode = Core.normalizeDepartmentCode(value.departmentCode);
             } catch (error) {
                 return null;
             }
+        }
+        if (routeType === "C") {
+            const code = String(value.commune?.code || "").toUpperCase();
+            const name = String(value.commune?.name || "").trim();
+            if (!name || !/^(?:[0-9]{5}|2[AB][0-9]{3})$/.test(code) || !code.startsWith(departmentCode)) return null;
+            return { routeType, axis, departmentCode, manager, commune: { code, name } };
         }
         if (routeType === "I") {
             manager = String(value.manager || "").trim();
@@ -6219,6 +6436,7 @@
                 axis: filter.axis,
                 departmentCode: filter.departmentCode || "",
                 manager: filter.manager || "",
+                ...(filter.commune ? { commune: filter.commune } : {}),
             } : null,
         };
     }
@@ -6228,6 +6446,7 @@
     }
 
     function resetPrIndexScope() {
+        municipalIndexCache = {};
         // Rend obsolètes les réponses en vol, le cache et les rendus antérieurs.
         prIndexRefreshGeneration += 1;
         cancelPrIndexRequests();
@@ -6245,6 +6464,7 @@
 
     function prIndexAxisFilterLabel(filter = effectivePrIndexAxisFilter()) {
         if (!filter) return "";
+        if (filter.routeType === "C") return `${filter.commune.name} (${filter.commune.code}) · ${filter.axis}`;
         if (filter.routeType === "D") return `${filter.departmentCode} · ${filter.axis}`;
         if (filter.routeType === "I") return `${filter.manager} · ${filter.axis}`;
         return filter.axis;
@@ -6255,15 +6475,16 @@
         const active = Boolean(effectivePrIndexAxisFilter());
         ui.axisFilterBanner.hidden = !active;
         if (ui.axisFilterLabel) {
-            ui.axisFilterLabel.textContent = active ? `Filtre actif : ${prIndexAxisFilterLabel()}` : "";
-        }
-        if (ui.axisFilterApply) {
-            ui.axisFilterApply.textContent = active ? "Appliquer / remplacer le filtre d’axe" : "Afficher uniquement cet axe";
+            const visibility = prIndexLayerEnabled ? "" : " · " + tr("layerOff");
+            ui.axisFilterLabel.textContent = active ? tr("filterActive") + " · " + prIndexAxisFilterLabel() + visibility : "";
         }
     }
 
     function prIndexPointMatchesAxisFilter(point, filter = effectivePrIndexAxisFilter()) {
         if (!filter) return true;
+        if (filter.routeType === "C") {
+            return point?.communeCode === filter.commune.code && point.axis === filter.axis;
+        }
         let axis = "";
         try {
             axis = Core.normalizeAxis(point?.axis);
@@ -6287,41 +6508,51 @@
             : (points || []);
     }
 
-    function currentPrIndexAxisFilterFromSearch() {
+    async function currentPrIndexAxisFilterFromSearch() {
         const routeType = searchRouteType;
         const axis = normalizeSearchAxis(ui.axis.value, routeType);
         validateAxisForSearchType(axis);
         const filter = { routeType, axis, departmentCode: "", manager: "" };
-        if (routeType === "D") filter.departmentCode = Core.normalizeDepartmentCode(ui.department.value);
+        if (routeTypeUsesDepartment(routeType)) filter.departmentCode = Core.normalizeDepartmentCode(ui.department.value);
         if (routeType === "I") {
             filter.manager = String(ui.manager.value || "").trim();
             if (!filter.manager) throw new Error("Choisissez d’abord un gestionnaire / territoire.");
         }
+        if (routeType === "C") filter.commune = await resolveMunicipality(ui.commune.value, filter.departmentCode);
         return normalizePrIndexAxisFilter(filter);
     }
 
-    function applyPrIndexAxisFilterFromSearch() {
+    async function applyPrIndexAxisFilterFromSearch() {
+        const revision = ++filterApplyRevision;
+        const inputs = searchInputRevision;
+        const current = () => revision === filterApplyRevision && inputs === searchInputRevision;
         try {
-            const filter = currentPrIndexAxisFilterFromSearch();
+            const filter = await currentPrIndexAxisFilterFromSearch();
+            if (!current()) return;
             if (!filter) throw new Error("Le filtre d’axe est invalide.");
             prIndexAxisFilter = filter;
             writeSetting(SETTINGS_PR_INDEX_AXIS_FILTER_KEY, JSON.stringify(filter));
             resetPrIndexScope();
             updatePrIndexAxisFilterUi();
-            if (prIndexLayerEnabled) schedulePrIndexRefresh(0, true);
-            setPrIndexStatus(`Filtre ${prIndexAxisFilterLabel()} actif — chargement des PR de cet axe…`, "info");
+            if (prIndexLayerEnabled) {
+                schedulePrIndexRefresh(0, true);
+                setPrIndexStatus(`Filtre ${prIndexAxisFilterLabel()} actif — chargement des PR de cet axe…`, "info");
+            }
         } catch (error) {
-            setStatus(error?.message || String(error), "error");
+            if (current()) setStatus(error?.message || String(error), "error");
         }
     }
 
     function clearPrIndexAxisFilter() {
+        filterApplyRevision++;
         prIndexAxisFilter = null;
         writeSetting(SETTINGS_PR_INDEX_AXIS_FILTER_KEY, "");
         resetPrIndexScope();
         updatePrIndexAxisFilterUi();
-        if (prIndexLayerEnabled) schedulePrIndexRefresh(0, true);
-        setPrIndexStatus("Filtre d’axe désactivé — rechargement de tous les PR.", "info");
+        if (prIndexLayerEnabled) {
+            schedulePrIndexRefresh(0, true);
+            setPrIndexStatus("Filtre d’axe désactivé — rechargement de tous les PR.", "info");
+        }
     }
 
     function prIndexPointsForCurrentView(points, visibleBbox, zoomLevel) {
@@ -6473,11 +6704,10 @@
     }
 
     function prIndexLoadedStatusMessage(points) {
-        rememberFranceSourceDates(applyPrIndexAxisFilter(points));
-        const attribution = `\n${franceSourceSummary(applyPrIndexAxisFilter(points))}`;
-        if (!effectivePrIndexAxisFilter()) return `${(points || []).length.toLocaleString("fr-FR")} PR chargés autour de la vue.${attribution}`;
-        const matching = applyPrIndexAxisFilter(points).length;
-        return `Filtre ${prIndexAxisFilterLabel()} — ${matching.toLocaleString("fr-FR")} PR chargés autour de la vue.${attribution}`;
+        const matching = applyPrIndexAxisFilter(points);
+        const attribution = rememberFranceSourceDates(matching);
+        const prefix = effectivePrIndexAxisFilter() ? `Filtre ${prIndexAxisFilterLabel()} — ` : "";
+        return `${prefix}${matching.length.toLocaleString("fr-FR")} PR chargés autour de la vue.\n${attribution}`;
     }
 
     async function refreshPrIndexLayer(generation, force = false) {
@@ -6625,6 +6855,7 @@
         // Mettre l'état logique à jour immédiatement, avant tout await :
         // un rendu déjà lancé verra donc aussitôt la désactivation.
         prIndexLayerEnabled = wantedEnabled;
+        updatePrIndexAxisFilterUi();
         writeSetting(SETTINGS_PR_INDEX_ENABLED_KEY, wantedEnabled ? "1" : "0");
         if (!wantedEnabled) {
             if (prIndexRefreshTimer !== null) root.clearTimeout(prIndexRefreshTimer);
@@ -6706,9 +6937,46 @@
         ui.motorwayDestinations.disabled = !cartoucheSelected || !ui.prShowMotorwayDestination.checked;
     }
 
+    function ignAxisAppearanceFromControls() {
+        return {
+            ignAxisColor: ui.ignAxisColor.value,
+            ignAxisWidth: Number(ui.ignAxisWidth.value),
+            ignAxisOpacity: Number(ui.ignAxisOpacity.value) / 100,
+            ignGapColor: ui.ignGapColor.value,
+            ignGapWidth: Number(ui.ignGapWidth.value),
+            ignGapOpacity: Number(ui.ignGapOpacity.value) / 100,
+            ignGapPattern: ui.ignGapPattern.value,
+        };
+    }
+
+    function updateIgnAxisSamples() {
+        for (const prefix of ["ignAxis", "ignGap"]) {
+            const width = ui[prefix + "Width"].value;
+            const opacity = ui[prefix + "Opacity"].value;
+            ui[prefix + "WidthOutput"].textContent = width + " px";
+            ui[prefix + "OpacityOutput"].textContent = opacity + " %";
+            const sample = ui[prefix + "Sample"].style;
+            sample.borderTopWidth = width + "px";
+            sample.borderTopColor = ui[prefix + "Color"].value;
+            sample.borderTopStyle = prefix === "ignAxis" ? "solid" : ui.ignGapPattern.value === "dash" ? "dashed" : "dotted";
+            sample.opacity = String(Number(opacity) / 100);
+        }
+    }
+
+    function redrawIgnAxisAppearance() {
+        if (ignAxisMapReady) return queueIgnAxis(() => sdk.Map.redrawLayer({ layerName: IGN_AXIS_LAYER }));
+    }
+
     function fillAppearanceControls(settings) {
         if (!ui?.resultTargetColor) return;
         const normalized = Core.normalizeAppearanceSettings(settings);
+        for (const prefix of ["ignAxis", "ignGap"]) {
+            ui[prefix + "Color"].value = normalized[prefix + "Color"];
+            ui[prefix + "Width"].value = String(normalized[prefix + "Width"]);
+            ui[prefix + "Opacity"].value = String(Math.round(normalized[prefix + "Opacity"] * 100));
+        }
+        ui.ignGapPattern.value = normalized.ignGapPattern;
+        updateIgnAxisSamples();
         ui.resultTargetColor.value = normalized.resultTargetColor;
         ui.resultPathColor.value = normalized.resultPathColor;
         ui.resultZoneColor.value = normalized.resultZoneColor;
@@ -6759,6 +7027,7 @@
 
     function appearanceSettingsFromControls() {
         return Core.normalizeAppearanceSettings({
+            ...ignAxisAppearanceFromControls(),
             resultTargetColor: ui.resultTargetColor.value,
             resultPathColor: ui.resultPathColor.value,
             resultZoneColor: ui.resultZoneColor.value,
@@ -6851,6 +7120,809 @@
         }
     }
 
+    // All geometry and chainage calculations for this overlay use IGN data.
+    // The WME map is only a display surface, so it need not have loaded the road.
+    function ignAxisCoordinates(feature) {
+        const geometry = feature.geometry;
+        if (geometry?.type !== "LineString" || !Array.isArray(geometry.coordinates)
+            || geometry.coordinates.length < 2 || !geometry.coordinates.every(p => Array.isArray(p)
+                && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Math.abs(p[0]) <= 180 && Math.abs(p[1]) <= 90)) {
+            throw new Error(tr("axisGeometryError"));
+        }
+        return geometry.coordinates.map(([lon, lat]) => [lon, lat]);
+    }
+
+    function ignIntercoReference(value) {
+        const raw = String(value ?? "").trim().toUpperCase().replace(/\s+/g, "");
+        const normalized = Core.normalizeIntercommunalAxis(raw);
+        // Keep official suffix separators: M37.1 and M371 can name different roads.
+        return /^[A-Z0-9]+(?:[._-][A-Z0-9]+)*$/.test(raw) ? raw : normalized;
+    }
+
+    const municipalDirectories = new Map();
+
+    function municipalText(value) {
+        return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+            .toUpperCase().replace(/Œ/g, "OE").replace(/[’']/g, " ").replace(/[-.]/g, " ").replace(/\s+/g, " ").trim();
+    }
+
+    function municipalReference(value, allowName = false) {
+        const text = String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+            .toUpperCase().replace(/\s+/g, " ").trim();
+        // Full names may continue after the explicit reference ("VC 3 de la Gare").
+        const match = /^(?:V[.\s-]*C|C|(?:VOIE|CHEMIN|ROUTE) COMMUNALE?)\.?[\s-]*(?:(?:NUMERO|N[°ºO]?)\s*)?(\d{1,6}(?:[.-]\d{1,5})*)([A-Z]*)(?=$|\s)/.exec(text);
+        if (!match) return "";
+        let suffix = match[2], tail = text.slice(match[0].length).trim();
+        if (!suffix && tail) {
+            const qualifier = /^(BIS|TER|QUATER|[A-Z])(?:\s|$)/.exec(tail);
+            if (qualifier && !(allowName && qualifier[1] === "A" && tail !== "A")) {
+                suffix = qualifier[1];
+                tail = tail.slice(qualifier[0].length).trim();
+            }
+        }
+        if (tail && (!allowName || /^\d/.test(tail))) return "";
+        return "C" + match[1].replace(/^0+(?=\d)/, "") + suffix;
+    }
+
+    async function municipalDirectory(department) {
+        let pending = municipalDirectories.get(department);
+        if (!pending) {
+            pending = requestIgnFeatures("code_insee_du_departement=" + ignLiteral(department), { layer: IGN_COMMUNES },
+                "cleabs,code_insee,nom_officiel").then(rows => rows.map(({properties}) => ({
+                    code: properties.code_insee, name: properties.nom_officiel,
+                })).filter(row => row.code && row.name).sort((a, b) => a.name.localeCompare(b.name, "fr")));
+            municipalDirectories.set(department, pending);
+            pending.catch(() => municipalDirectories.delete(department));
+        }
+        return pending;
+    }
+
+    async function suggestMunicipalities() {
+        const department = ui.department.value;
+        const rows = await municipalDirectory(department);
+        if (searchRouteType !== "C" || ui.department.value !== department || ui.communeList.dataset.department === department) return;
+        ui.communeList.replaceChildren(...rows.map(row => {
+            const option = root.document.createElement("option");
+            option.value = row.name + " (" + row.code + ")";
+            return option;
+        }));
+        ui.communeList.dataset.department = department;
+    }
+
+    async function resolveMunicipality(value, department) {
+        const input = municipalText(value);
+        if (!input) throw new Error(tr("communeRequired"));
+        const rows = await municipalDirectory(department);
+        const matches = rows.filter(row => [municipalText(row.name), row.code, municipalText(row.name + " (" + row.code + ")")].includes(input));
+        if (matches.length !== 1) throw new Error(tr(matches.length ? "communeAmbiguous" : "communeUnknown"));
+        return matches[0];
+    }
+
+    const municipalNames = {
+        gauche: ["nom_voie_ban_gauche", "nom_collaboratif_gauche", "alias_gauche"],
+        droite: ["nom_voie_ban_droite", "nom_collaboratif_droite", "alias_droit"],
+    };
+
+    function matchesMunicipalRoad(p, code, axis) {
+        const sides = Object.keys(municipalNames).filter(side => p["insee_commune_" + side] === code);
+        if (!sides.length) return false;
+        const includesReference = (text, allowName) => String(text || "").split(/\s*[/;|]\s*/).some(part => municipalReference(part, allowName) === axis);
+        const classes = municipalText(p.cpx_classement_administratif);
+        if (includesReference(p.cpx_numero, false) && (!classes || /\bCOMMUNALE?\b/.test(classes))) return true;
+        return sides.some(side => municipalNames[side].some(field => includesReference(p[field], true)));
+    }
+
+    async function municipalBoundary(commune, signal) {
+        const rows = await requestIgnFeatures("code_insee=" + ignLiteral(commune.code), { signal, layer: IGN_COMMUNES }, "cleabs,code_insee,geometrie");
+        const geometry = rows.length === 1 && rows[0].properties.code_insee === commune.code && rows[0].geometry;
+        const polygons = geometry?.type === "MultiPolygon" ? geometry.coordinates : geometry?.type === "Polygon" ? [geometry.coordinates] : null;
+        if (!Array.isArray(polygons) || !polygons.length) throw new Error(tr("axisGeometryError"));
+        const bounds = [Infinity, Infinity, -Infinity, -Infinity];
+        for (const polygon of polygons) {
+            if (!polygon.length) throw new Error(tr("axisGeometryError"));
+            for (const ring of polygon) {
+                if (ring.length < 4) throw new Error(tr("axisGeometryError"));
+                for (const [x, y] of ring) {
+                    if (!Number.isFinite(x) || !Number.isFinite(y)) throw new Error(tr("axisGeometryError"));
+                    bounds[0] = Math.min(bounds[0], x); bounds[1] = Math.min(bounds[1], y);
+                    bounds[2] = Math.max(bounds[2], x); bounds[3] = Math.max(bounds[3], y);
+                }
+            }
+        }
+        // The small margin retains borderline road segments; their INSEE attributes
+        // still determine membership. PR points are checked against the polygon.
+        return { polygons, filter: "BBOX(geometrie," + [bounds[0]-0.001, bounds[1]-0.001, bounds[2]+0.001, bounds[3]+0.001].join(",") + ",'CRS:84')" };
+    }
+
+    function withinMunicipality([x, y], polygons) {
+        function position(ring) {
+            let inside = false;
+            for (let i = 1; i < ring.length; i++) {
+                const [ax, ay] = ring[i-1], [bx, by] = ring[i];
+                if (x >= Math.min(ax,bx) && x <= Math.max(ax,bx) && y >= Math.min(ay,by) && y <= Math.max(ay,by)
+                    && Math.abs((x-ax)*(by-ay) - (y-ay)*(bx-ax)) <= 1e-14) return 0;
+                if ((ay > y) !== (by > y) && x < (bx-ax)*(y-ay)/(by-ay)+ax) inside = !inside;
+            }
+            return inside ? 1 : -1;
+        }
+        return polygons.some(([outer, ...holes]) => position(outer) >= 0 && !holes.some(ring => position(ring) > 0));
+    }
+
+
+    function nearMunicipalRoad(coordinate, runs) {
+        const projection = projectOntoIgnRuns(coordinate, runs);
+        return projection && projection.distance <= 15;
+    }
+
+    function checkMunicipalPath(result, cache) {
+        const eligible = point => nearMunicipalRoad(point, cache.runs) && withinMunicipality(point, cache.boundary.polygons);
+        // The PR sections can extend beyond the commune. Check intermediate positions
+        // too, since two valid endpoints can straddle another municipality's road.
+        for (const {coordinate} of result.markers) {
+            if (!eligible(coordinate)) throw new Error(tr("communePathMissing"));
+        }
+        for (const line of result.lines) {
+            for (let i = 0; i < line.length; i++) {
+                if (!eligible(line[i])) throw new Error(tr("communePathMissing"));
+                if (!i) continue;
+                const a = line[i - 1], b = line[i];
+                const steps = Math.ceil(Core.haversine(a, b) / 20);
+                for (let j = 1; j < steps; j++) {
+                    if (!eligible([a[0] + (b[0] - a[0]) * j / steps, a[1] + (b[1] - a[1]) * j / steps])) {
+                        throw new Error(tr("communePathMissing"));
+                    }
+                }
+            }
+        }
+        return result;
+    }
+
+    async function readMunicipalData(mode, scope, signal, cache) {
+        const { axis, commune, department } = scope;
+        if (mode === "index" && cache.index) return cache.index;
+        if (!cache.boundary) cache.boundary = await municipalBoundary(commune, signal);
+        const digits = axis.match(/\d+/)[0];
+        const candidate = ignLiteral("%" + digits + "%");
+        if (!cache.whole) {
+            const side = ["gauche", "droite"].map(s => "insee_commune_" + s + "=" + ignLiteral(commune.code));
+            const fields = ["cpx_numero", ...Object.values(municipalNames).flat()];
+            const filter = cache.boundary.filter + " AND (" + side.join(" OR ") + ") AND (" + fields.map(key => key + " ILIKE " + candidate).join(" OR ") + ")";
+            const rows = await requestIgnFeatures(filter, { signal, layer: IGN_ROAD_SEGMENTS },
+                ["cleabs", "date_modification", "insee_commune_gauche", "insee_commune_droite", "cpx_classement_administratif", ...fields, "geometrie"].join(","));
+            const roads = rows.filter(f => matchesMunicipalRoad(f.properties, commune.code, axis));
+            const lines = roads.map(ignAxisCoordinates);
+            cache.wholeDates = sourceDateRange(roads, f => f.properties.date_modification);
+            if (!lines.length) throw new Error(tr("communeRoadMissing"));
+            cache.whole = lines;
+        }
+        if (mode === "whole") return cache.whole;
+        if (!cache.runs) cache.runs = cache.whole.flatMap(line => ignProjectionRuns(Core.polylineMetrics(line)));
+        const bounds = [Infinity, Infinity, -Infinity, -Infinity];
+        for (const run of cache.runs) {
+            bounds[0] = Math.min(bounds[0], run.west); bounds[1] = Math.min(bounds[1], run.south);
+            bounds[2] = Math.max(bounds[2], run.east); bounds[3] = Math.max(bounds[3], run.north);
+        }
+        const bbox = [bounds[0] - 0.001, bounds[1] - 0.001, bounds[2] + 0.001, bounds[3] + 0.001];
+        const criteria = " AND code_insee_du_departement=" + ignLiteral(department) + " AND BBOX(geometrie," + bbox.join(",") + ",'CRS:84')";
+        if (!cache.points) {
+            const rows = await requestIgnFeatures("route ILIKE " + candidate + criteria + " AND " + IGN_POINT_TYPES, { signal, axisMarkers: true });
+            cache.points = Core.parsePrPayload(rows.filter(f => municipalReference(f.properties.route) === axis)
+                .map(f => ignPointRow({ ...f, properties: { ...f.properties, route: axis } }))).filter(p => withinMunicipality(p.coordinate, cache.boundary.polygons) && nearMunicipalRoad(p.coordinate, cache.runs));
+        }
+        if (mode === "index") {
+            cache.index = cache.points.map(point => ({ ...point, axis, networkType: "C", communeCode: commune.code }));
+            return cache.index;
+        }
+        if (!cache.points.some(p => ["PR", "PR0"].includes(p.pointType))) throw new Error(tr("communePrMissing"));
+        if (mode === "points") {
+            cache.pointDates = sourceDateRange(cache.points, point => point.sourceUpdatedAt);
+            return cache.points;
+        }
+        const sections = await requestIgnFeatures("numero_de_route ILIKE " + candidate + criteria, { signal, layer: IGN_SECTIONS },
+            "cleabs,numero_de_route,identifiant_de_section,cote,code_insee_du_departement,date_modification,geometrie");
+        const matching = sections.filter(f => municipalReference(f.properties.numero_de_route) === axis);
+        if (!matching.length) throw new Error(tr("communePathMissing"));
+        cache.rangeDates = sourceDateRange(matching, f => f.properties.date_modification);
+        return indexIgnSections(matching, cache.points, "C");
+    }
+
+    function municipalMarkerResult(points, pr, side) {
+        const matches = points.filter(p => p.number === pr.base && ["PR", "PR0"].includes(p.pointType)
+            && (!side || !p.side || p.side === "U" || p.side === side));
+        if (matches.length !== 1) throw new Error(tr(matches.length ? "axisAmbiguous" : "communePrMissing"));
+        return { lines: [], gaps: [], markers: [{ label: "PR " + pr.formatted, coordinate: matches[0].coordinate }] };
+    }
+
+
+    async function readIgnAxisData(mode, scope, signal) {
+        const { axis, network, department, manager } = scope;
+        const key = JSON.stringify([network, axis, department, manager, scope.commune?.code]);
+        if (ignAxisCache.key !== key) ignAxisCache = { key };
+        const cache = ignAxisCache;
+        if (cache[mode] && (mode !== "points" || cache.pointDates)) return cache[mode];
+        if (network === "C") {
+            const result = await readMunicipalData(mode, scope, signal, cache);
+            if (signal.aborted) throw prRequestAbortError();
+            cache[mode] = result;
+            return result;
+        }
+        const num = ignLiteral(axis);
+        const aliases = [axis];
+        if (network === "D" || network === "N") aliases.push("R" + axis);
+        const onRoute = field => "(" + aliases.map(ref => field + (ref.includes("_") ? "=" : " ILIKE ") + ignLiteral(ref)).join(" OR ") + ")";
+        const managerFilter = manager ? " AND gestionnaire=" + ignLiteral(manager) : "";
+        let value;
+        if (mode === "whole" && network === "D") {
+            const prefix = ignLiteral(department + "%");
+            const commune = "(insee_commune_gauche LIKE " + prefix + " OR insee_commune_droite LIKE " + prefix + ")";
+            const route = "(cpx_numero ILIKE " + num + " OR cpx_numero ILIKE " + ignLiteral("R" + axis)
+                + " OR (cpx_numero LIKE '%/%' AND cpx_numero ILIKE " + ignLiteral("%" + axis + "%") + "))";
+            const rows = await requestIgnFeatures(commune + " AND " + route,
+                { signal, layer: IGN_ROAD_SEGMENTS }, "cleabs,cpx_numero,date_modification,geometrie");
+            const roads = rows.filter(f => String(f.properties.cpx_numero).split("/").some(token => {
+                try { return Core.normalizeAxis(token) === axis; } catch { return false; }
+            }));
+            value = roads.map(ignAxisCoordinates);
+            cache.wholeDates = sourceDateRange(roads, f => f.properties.date_modification);
+        } else if (mode === "whole") {
+            const roadTypes = network === "A" ? ["Autoroute"] : network === "N" ? ["Nationale"]
+                : ["Route intercommunale", "Nationale", "Départementale"];
+            const filter = onRoute("numero") + managerFilter + " AND type_de_route IN (" + roadTypes.map(ignLiteral).join(",") + ")";
+            const properties = "cleabs,numero,type_de_route,gestionnaire,date_modification,geometrie";
+            const eligible = p => roadTypes.includes(p.type_de_route) && (!manager || p.gestionnaire === manager);
+            const rows = await requestIgnFeatures(filter, { signal, layer: IGN_NUMBERED_ROADS }, properties);
+            let roads = rows.filter(({ properties: p }) => eligible(p) && aliases.includes(String(p.numero).toUpperCase()));
+            if (!roads.length && network === "I") {
+                const sections = await requestIgnFeatures(onRoute("numero_de_route") + managerFilter, { signal, layer: IGN_SECTIONS },
+                    "cleabs,lien_vers_route_nommee");
+                const ids = [...new Set(sections.map(f => f.properties.lien_vers_route_nommee).filter(Boolean))];
+                if (ids.length) {
+                    const byId = "cleabs IN (" + ids.map(ignLiteral).join(",") + ")" + managerFilter;
+                    const linked = await requestIgnFeatures(byId, { signal, layer: IGN_NUMBERED_ROADS }, properties);
+                    roads = linked.filter(({ properties: p }) => ids.includes(p.cleabs) && eligible(p));
+                }
+            }
+            cache.wholeDates = sourceDateRange(roads, f => f.properties.date_modification);
+            value = roads.flatMap(feature => {
+                if (feature.geometry?.type !== "MultiLineString") return [ignAxisCoordinates(feature)];
+                return feature.geometry.coordinates.map(coordinates => ignAxisCoordinates({ geometry: { type: "LineString", coordinates } }));
+            });
+        } else {
+            const criteria = managerFilter + (department ? " AND code_insee_du_departement=" + ignLiteral(department) : "");
+            const [sections, markers] = await Promise.all([
+                requestIgnFeatures(onRoute("numero_de_route") + criteria, { signal, layer: IGN_SECTIONS },
+                    "cleabs,identifiant_de_section,cote,code_insee_du_departement,date_modification,geometrie"),
+                requestIgnFeatures(onRoute("route") + criteria + " AND " + IGN_POINT_TYPES, { signal, axisMarkers: true }),
+            ]);
+            if (!sections.length) throw new Error(tr("axisNoSection"));
+            cache.rangeDates = sourceDateRange(sections, f => f.properties.date_modification);
+            value = indexIgnSections(sections, Core.parsePrPayload(markers.map(ignPointRow)), network);
+        }
+        if (!value.length) throw new Error(tr("axisMissing"));
+        if (signal.aborted) throw prRequestAbortError();
+        cache[mode] = value;
+        return value;
+    }
+
+    // Split long lines into bounded runs. The retained cumulative distances still
+    // refer to the full polyline, even when only a few nearby edges need projection.
+    function ignProjectionRuns(metrics) {
+        const runs = [];
+        for (let i = 0; i + 1 < metrics.coordinates.length; i += 64) {
+            const coordinates = metrics.coordinates.slice(i, i + 65);
+            const xs = coordinates.map(p => p[0]), ys = coordinates.map(p => p[1]);
+            runs.push({ west: Math.min(...xs), east: Math.max(...xs), south: Math.min(...ys), north: Math.max(...ys),
+                coordinates, cumulative: metrics.cumulative.slice(i, i + 65) });
+        }
+        return runs;
+    }
+
+    function projectOntoIgnRuns(point, runs) {
+        const dy = MAX_ANCHOR_DISTANCE_METERS / 110000;
+        const dx = dy / Math.max(0.01, Math.cos(point[1] * Math.PI / 180));
+        let best = null;
+        for (const run of runs) {
+            if (point[0] < run.west - dx || point[0] > run.east + dx || point[1] < run.south - dy || point[1] > run.north + dy) continue;
+            const candidate = Core.projectPointToPolyline(point, run.coordinates, run);
+            if (candidate && (!best || candidate.distance < best.distance)) best = candidate;
+        }
+        return best;
+    }
+
+    function indexIgnSections(features, points, network = "D") {
+        const sections = new Map(), projections = new Map();
+        for (const feature of features) {
+            const id = feature.properties.identifiant_de_section;
+            const department = feature.properties.code_insee_du_departement || "";
+            const key = network === "D" ? id : JSON.stringify([id, department]);
+            if (!id || sections.has(key)) throw new Error(tr("axisGeometryError"));
+            const coordinates = ignAxisCoordinates(feature);
+            const metrics = Core.polylineMetrics(coordinates);
+            projections.set(key, ignProjectionRuns(metrics));
+            const territory = /^(97|98)/.test(department) ? department : /^2[AB]$/.test(department) ? "Corse" : "Hexagone";
+            sections.set(key, { id, network, department, territory, metrics, side: feature.properties.cote || "U", coordinates,
+                length: metrics.length, points: [] });
+        }
+        for (const point of points) {
+            const key = network === "D" ? point.branchId : JSON.stringify([point.branchId, point.departmentCode || ""]);
+            const section = sections.get(key);
+            if (!section || (network !== "D" && point.side && point.side !== "U" && section.side !== "U" && point.side !== section.side)) continue;
+            const projection = projectOntoIgnRuns(point.coordinate, projections.get(key));
+            if (projection && projection.distance <= MAX_ANCHOR_DISTANCE_METERS) {
+                section.points.push({ ...point, offsetOnLine: projection.offset });
+            }
+        }
+        for (const section of sections.values()) {
+            // Infer orientation from measured markers, also when the geometry is reversed.
+            const measured = section.points.filter(p => Number.isFinite(p.abscissa)
+                && (network === "D" || p.pointType === "PR" || p.pointType === "PR0"))
+                .sort((a, b) => a.abscissa - b.abscissa);
+            const first = measured[0], last = measured[measured.length - 1];
+            let direction = first && last.abscissa > first.abscissa
+                ? Math.sign(last.offsetOnLine - first.offsetOnLine) : 0;
+            if (!direction) {
+                const start = section.points.find(p => p.pointType === "DS" || p.pointType === "PR0");
+                const end = section.points.find(p => p.pointType === "FS" || p.pointType === "PRF");
+                if (start && end) direction = Math.sign(end.offsetOnLine - start.offsetOnLine);
+                if (!direction && start && section.length > 0) {
+                    if (start.offsetOnLine < 1) direction = 1;
+                    else if (section.length - start.offsetOnLine < 1) direction = -1;
+                }
+                if (!direction) {
+                    const numbered = section.points.filter(p => ["PR", "PR0"].includes(p.pointType))
+                        .sort((a, b) => a.number - b.number);
+                    if (numbered.length > 1) direction = Math.sign(numbered.at(-1).offsetOnLine - numbered[0].offsetOnLine);
+                }
+            }
+            const numbers = section.points.filter(p => ["PR", "PR0"].includes(p.pointType)).map(p => p.number);
+            if (numbers.length) {
+                section.firstNumber = Math.min(...numbers);
+                section.lastNumber = Math.max(...numbers);
+            }
+            section.direction = direction;
+            section.measured = measured;
+            if (first && direction) {
+                section.low = first.abscissa - (direction > 0 ? first.offsetOnLine : section.length - first.offsetOnLine);
+                section.high = last.abscissa + (direction > 0 ? section.length - last.offsetOnLine : last.offsetOnLine);
+            }
+        }
+        return [...sections.values()];
+    }
+
+    function axisOffsetAtChainage(section, abscissa) {
+        const points = section.measured;
+        const upper = points.findIndex(p => p.abscissa >= abscissa);
+        if (upper <= 0) {
+            const anchor = upper < 0 ? points.at(-1) : points[0];
+            return anchor.offsetOnLine + section.direction * (abscissa - anchor.abscissa);
+        }
+        const left = points[upper - 1], right = points[upper];
+        if ((right.offsetOnLine - left.offsetOnLine) * section.direction < -1) throw new Error(tr("axisAmbiguous"));
+        const fraction = (abscissa - left.abscissa) / (right.abscissa - left.abscissa);
+        return left.offsetOnLine + fraction * (right.offsetOnLine - left.offsetOnLine);
+    }
+
+    function ignAxisTarget(sections, pr, side) {
+        const bases = [];
+        for (const section of sections) {
+            for (const marker of section.points) {
+                if (side && marker.side && marker.side !== "U" && marker.side !== side) continue;
+                if (marker.number === pr.base && ["PR", "PR0"].includes(marker.pointType)) bases.push({ section, marker });
+            }
+        }
+        if (!bases.length) throw new Error("PR " + pr.formatted + " — " + tr("axisMarkerMissing"));
+        if (bases.length !== 1) throw new Error(tr(sections.some(s => s.network === "A" || s.network === "N") ? "axisNationalAmbiguous" : "axisAmbiguous"));
+        const { section, marker } = bases[0];
+        const abscissa = Number.isFinite(marker.abscissa) ? marker.abscissa + pr.offset : null;
+        if (!pr.offset) return { section, offset: marker.offsetOnLine, abscissa };
+        if (abscissa !== null && section.measured.length && section.direction) {
+            // National and metropolitan abscissae can reset at department or manager boundaries.
+            const candidates = (section.network === "D" ? sections : [section]).filter(s => s.low <= abscissa && abscissa <= s.high);
+            const target = candidates.includes(section) ? section : candidates.length === 1 ? candidates[0] : null;
+            if (!target) throw new Error(tr(candidates.length ? "axisAmbiguous" : "axisOutside"));
+            return { section: target, offset: axisOffsetAtChainage(target, abscissa), abscissa };
+        }
+        const offset = marker.offsetOnLine + pr.offset * section.direction;
+        if (!section.direction || offset < 0 || offset > section.length) throw new Error(tr("axisOutside"));
+        return { section, offset, abscissa };
+    }
+
+    function unmeasuredIgnSectionsBetween(from, to, sections) {
+        // IGN sometimes splits a route around a junction. Only restore real sections
+        // when their endpoints identify one unambiguous continuation at both ends.
+        // Coordinates remain separate even across a small survey mismatch.
+        const tolerance = 25;
+        let endpoint = from;
+        const remaining = new Set(sections);
+        const chain = [];
+        while (Core.haversine(endpoint, to) > tolerance) {
+            const matches = [];
+            for (const section of remaining) {
+                for (const reverse of [false, true]) {
+                    const coords = section.coordinates;
+                    const entry = reverse ? coords.at(-1) : coords[0];
+                    if (Core.haversine(endpoint, entry) <= tolerance) matches.push({ section, reverse });
+                }
+            }
+            if (matches.length !== 1) return [];
+            const { section, reverse } = matches[0];
+            remaining.delete(section);
+            const coords = reverse ? section.coordinates.slice().reverse() : section.coordinates;
+            chain.push(coords);
+            endpoint = coords.at(-1);
+        }
+        return chain;
+    }
+
+    function ignSectionGroups(sections) {
+        const territories = new Map();
+        for (const section of sections) {
+            if (!territories.has(section.territory)) territories.set(section.territory, []);
+            territories.get(section.territory).push(section);
+        }
+        const groups = [];
+        for (const regional of territories.values()) {
+            if (!["A", "N"].includes(regional[0].network)) { groups.push(regional); continue; }
+            const departments = new Map();
+            for (const section of regional) {
+                if (!departments.has(section.department)) departments.set(section.department, { min: Infinity, max: -Infinity, sections: [] });
+                const group = departments.get(section.department);
+                group.sections.push(section);
+                if (Number.isFinite(section.firstNumber)) {
+                    group.min = Math.min(group.min, section.firstNumber);
+                    group.max = Math.max(group.max, section.lastNumber);
+                }
+            }
+            // Touching terminal PRs can mark a normal departmental boundary. Overlapping
+            // numbering makes inter-department links unreliable without further evidence.
+            const spans = [...departments.values()];
+            const overlap = spans.some((a, i) => spans.slice(i + 1).some(b => a.min < b.max && b.min < a.max));
+            if (overlap) groups.push(...spans.map(g => g.sections));
+            else groups.push(regional);
+        }
+        return groups;
+    }
+
+    function clipIgnAxis(allSections, from, to, side) {
+        let sections = allSections.filter(s => !side || s.side === "U" || s.side === side);
+        const groups = ignSectionGroups(sections);
+        if (groups.length > 1) {
+            const has = (group, base) => group.some(s => s.points.some(p => p.number === base
+                && ["PR", "PR0"].includes(p.pointType) && (!side || !p.side || p.side === "U" || p.side === side)));
+            const matches = groups.filter(group => has(group, from.base) && has(group, to.base));
+            if (matches.length === 1) sections = matches[0];
+            else if (matches.length || (groups.some(g => has(g, from.base)) && groups.some(g => has(g, to.base)))) {
+                throw new Error(tr("axisNationalAmbiguous"));
+            }
+        }
+        const start = ignAxisTarget(sections, from, side);
+        const end = ignAxisTarget(sections, to, side);
+        let lines;
+        if (start.section === end.section) {
+            lines = [Core.slicePolyline(start.section.coordinates, start.offset, end.offset)];
+        } else {
+            if (!start.section.direction || !end.section.direction) throw new Error(tr("axisOutside"));
+            const hasMeasures = start.section.network === "D" && start.abscissa !== null && end.abscissa !== null;
+            const reverse = hasMeasures ? start.abscissa > end.abscissa : from.base > to.base;
+            const [low, high] = reverse ? [end, start] : [start, end];
+            const min = hasMeasures ? low.abscissa : Math.min(from.base, to.base);
+            const max = hasMeasures ? high.abscissa : Math.max(from.base, to.base);
+            const lower = s => hasMeasures ? s.low : s.firstNumber;
+            const upper = s => hasMeasures ? s.high : s.lastNumber;
+            const selected = sections.filter(s => s === low.section || s === high.section
+                || (upper(s) > min && lower(s) < max));
+            const sides = new Set(selected.map(s => s.side).filter(value => value !== "U"));
+            if (sides.size > 1) throw new Error(tr("axisAmbiguous"));
+            selected.sort((a, b) => lower(a) - lower(b));
+            if (!hasMeasures && selected.some((s, i) => i && upper(selected[i - 1]) > lower(s))) throw new Error(tr("axisAmbiguous"));
+            if (selected.some(s => !s.direction || !Number.isFinite(lower(s)))) throw new Error(tr("axisOutside"));
+            if (selected[0] !== low.section || selected.at(-1) !== high.section) throw new Error(tr("axisAmbiguous"));
+            lines = selected.map(s => Core.slicePolyline(s.coordinates,
+                s === low.section ? low.offset : s.direction > 0 ? 0 : s.length,
+                s === high.section ? high.offset : s.direction > 0 ? s.length : 0));
+            const unmeasured = sections.filter(s => !selected.includes(s) && !Number.isFinite(lower(s)));
+            const pieces = [];
+            for (const line of lines) {
+                if (!line.length) continue;
+                if (pieces.length && unmeasured.length) {
+                    const previousEnd = pieces.at(-1).at(-1);
+                    pieces.push(...unmeasuredIgnSectionsBetween(previousEnd, line[0], unmeasured));
+                }
+                pieces.push(line);
+            }
+            lines = reverse ? pieces.reverse().map(line => line.slice().reverse()) : pieces;
+        }
+        const gaps = ignGapsBetweenLines(lines);
+        lines = lines.filter(line => line.length > 1);
+        if (!lines.length && !gaps.length) throw new Error(tr("axisEmptyRange"));
+        // Keep indicative links separate from the official linework and endpoint positions.
+        return { lines, gaps, markers: [
+            { label: "PR " + from.formatted, coordinate: Core.pointAtOffset(start.section.coordinates, start.offset).point },
+            { label: "PR " + to.formatted, coordinate: Core.pointAtOffset(end.section.coordinates, end.offset).point },
+        ] };
+    }
+
+    function ignGapsBetweenLines(lines) {
+        const gaps = [];
+        for (let i = 1; i < lines.length; i++) {
+            const from = lines[i - 1].at(-1), to = lines[i][0];
+            if (Core.haversine(from, to) > 0.3) gaps.push([from, to]);
+        }
+        return gaps;
+    }
+
+    // Determine continuity from the actual departmental road segments. A change
+    // of PR section alone (e.g. at a roundabout) does not imply a gap in the road.
+    function indexIgnRoadComponents(lines) {
+        const endpoints = new Map();
+        const key = p => p.join(",");
+        lines.forEach((line, index) => {
+            for (const point of [line[0], line.at(-1)]) {
+                const k = key(point);
+                if (!endpoints.has(k)) endpoints.set(k, []);
+                endpoints.get(k).push(index);
+            }
+        });
+        const components = new Array(lines.length);
+        let count = 0;
+        for (let i = 0; i < lines.length; i++) {
+            if (components[i] !== undefined) continue;
+            const pending = [i];
+            components[i] = count;
+            while (pending.length) {
+                const line = lines[pending.pop()];
+                for (const end of [line[0], line.at(-1)]) {
+                    for (const neighbor of endpoints.get(key(end))) {
+                        if (components[neighbor] !== undefined) continue;
+                        components[neighbor] = count;
+                        pending.push(neighbor);
+                    }
+                }
+            }
+            count++;
+        }
+        return { count, components };
+    }
+
+    function wholeIgnAxisGaps(lines, topology, sections) {
+        const gaps = [], seen = new Set();
+        const sideValues = new Set(sections.map(s => s.side).filter(s => s !== "U"));
+        if (!sideValues.size) sideValues.add("U");
+        const runsByLine = new Map();
+        const bounds = lines.map(line => {
+            const box = [Infinity, Infinity, -Infinity, -Infinity];
+            for (const [x, y] of line) {
+                box[0] = Math.min(box[0], x); box[1] = Math.min(box[1], y);
+                box[2] = Math.max(box[2], x); box[3] = Math.max(box[3], y);
+            }
+            return box;
+        });
+        // Snap each indicative link onto the solid geometry actually displayed.
+        // Leave an ambiguous affiliation unresolved at closely spaced branches.
+        function snap(point) {
+            const nearest = new Map();
+            const dy = MAX_ANCHOR_DISTANCE_METERS / 110000;
+            const dx = dy / Math.max(0.01, Math.cos(point[1] * Math.PI / 180));
+            bounds.forEach(([w, s, e, n], i) => {
+                if (w > point[0] + dx || e < point[0] - dx || s > point[1] + dy || n < point[1] - dy) return;
+                if (!runsByLine.has(i)) runsByLine.set(i, ignProjectionRuns(Core.polylineMetrics(lines[i])));
+                const p = projectOntoIgnRuns(point, runsByLine.get(i));
+                const component = topology.components[i];
+                if (p && p.distance <= MAX_ANCHOR_DISTANCE_METERS && p.distance < (nearest.get(component)?.distance ?? Infinity)) {
+                    nearest.set(component, { component, ...p });
+                }
+            });
+            const [best, next] = [...nearest.values()].sort((a, b) => a.distance - b.distance);
+            return best && (!next || next.distance - best.distance > 1) ? best : null;
+        }
+        for (const side of sideValues) {
+            const usable = sections.filter(s => s.side === side || s.side === "U");
+            const useNumbers = usable.some(s => s.network !== "D" || (Number.isFinite(s.firstNumber) && !s.measured.length));
+            const first = s => useNumbers ? s.firstNumber : s.measured[0]?.abscissa;
+            const last = s => useNumbers ? s.lastNumber : s.measured.at(-1)?.abscissa;
+            const ordered = usable.filter(s => s.direction && Number.isFinite(first(s)))
+                .sort((a, b) => first(a) - first(b) || (a.low ?? first(a)) - (b.low ?? first(b)));
+            const unmeasured = usable.filter(s => !Number.isFinite(first(s)));
+            for (let i = 1; i < ordered.length; i++) {
+                const before = ordered[i - 1], after = ordered[i];
+                if (last(before) > first(after)) continue;
+                const from = before.direction > 0 ? before.coordinates.at(-1) : before.coordinates[0];
+                const to = after.direction > 0 ? after.coordinates[0] : after.coordinates.at(-1);
+                const sequence = [[from], ...unmeasuredIgnSectionsBetween(from, to, unmeasured), [to]];
+                for (const [left, right] of ignGapsBetweenLines(sequence)) {
+                    const a = snap(left), b = snap(right);
+                    if (!a || !b || a.component === b.component || Core.haversine(a.point, b.point) <= 0.3) continue;
+                    const key = [a.point.join(","), b.point.join(",")].sort().join("/");
+                    if (!seen.has(key)) { seen.add(key); gaps.push([a.point, b.point]); }
+                }
+            }
+        }
+        return gaps;
+    }
+
+    async function wholeIgnAxisDisplay(lines, scope, signal) {
+        const cache = ignAxisCache;
+        if (cache.display) return cache.display;
+        const topology = indexIgnRoadComponents(lines);
+        let gaps = [], missingOrder = false;
+        if (topology.count > 1) {
+            try {
+                const sections = await readIgnAxisData("range", scope, signal);
+                gaps = ignSectionGroups(sections).flatMap(group => wholeIgnAxisGaps(lines, topology, group));
+                if (scope.network === "C") gaps = gaps.filter(pair => pair.every(p => withinMunicipality(p, cache.boundary.polygons)));
+                missingOrder = !gaps.length;
+            } catch (error) {
+                if (signal.aborted) throw error;
+                // Keep the usable official road, and retry the independent section
+                // lookup on the next explicit request if the service is unavailable.
+                return { lines, markers: [], gaps, missingOrder: true };
+            }
+        }
+        cache.display = { lines, markers: [], gaps, missingOrder };
+        return cache.display;
+    }
+
+    function queueIgnAxis(operation) {
+        ignAxisQueue = ignAxisQueue.catch(() => {}).then(operation);
+        return ignAxisQueue;
+    }
+
+    async function ensureIgnAxisLayer() {
+        if (!ignAxisMapReady) {
+            await sdk.Map.addLayer({ layerName: IGN_AXIS_LAYER,
+                styleContext: {
+                    axisColor: () => appearanceSettings.ignAxisColor,
+                    axisWidth: () => appearanceSettings.ignAxisWidth,
+                    axisOpacity: () => appearanceSettings.ignAxisOpacity,
+                    gapColor: () => appearanceSettings.ignGapColor,
+                    gapWidth: () => appearanceSettings.ignGapWidth,
+                    gapOpacity: () => appearanceSettings.ignGapOpacity,
+                    gapPattern: () => appearanceSettings.ignGapPattern,
+                    endpointLabel: ({ feature }) => feature.properties.label || "",
+                },
+                styleRules: [
+                    { predicate: p => p.kind === "axis", style: { pointerEvents: "none", stroke: true,
+                        strokeColor: "${axisColor}", strokeOpacity: "${axisOpacity}", strokeWidth: "${axisWidth}", fill: false } },
+                    { predicate: p => p.kind === "gap", style: { pointerEvents: "none", stroke: true,
+                        strokeColor: "${gapColor}", strokeOpacity: "${gapOpacity}", strokeWidth: "${gapWidth}", strokeDashstyle: "${gapPattern}", fill: false } },
+                    { predicate: p => p.kind === "endpoint", style: { pointerEvents: "none", graphicName: "circle",
+                        pointRadius: 5, fillColor: "${axisColor}", fillOpacity: 1, strokeColor: "#ffffff", strokeWidth: 2,
+                        label: "${endpointLabel}", labelYOffset: -15, fontColor: "#18344d", fontWeight: "bold",
+                        labelOutlineColor: "#ffffff", labelOutlineWidth: 3 } },
+                ] });
+            ignAxisMapReady = true;
+        }
+        if (!ignAxisCheckboxReady) {
+            await sdk.LayerSwitcher.addLayerCheckbox({ name: IGN_AXIS_CHECKBOX, isChecked: true });
+            ignAxisCheckboxReady = true;
+        }
+    }
+
+    function cancelPendingAxis() {
+        const request = ignAxisRequest;
+        if (!request) return;
+        request.abort();
+        setStatus("");
+        if (ignAxisMapReady) observeAsync(queueIgnAxis(() => {
+            if (!ignAxisRequest || ignAxisRequest === request) return sdk.Map.removeAllFeaturesFromLayer({layerName: IGN_AXIS_LAYER});
+        }), "annulation du tracé");
+    }
+
+    async function showIgnAxis(mode) {
+        ignAxisRequest?.abort();
+        const controller = new AbortController();
+        const { signal } = controller;
+        ignAxisRequest = controller;
+        updateSearchActions();
+        const visibilityRevision = ignAxisVisibilityRevision;
+        const localize = mode === "search";
+        try {
+            // Clear the previous reference even when the new search fails.
+            await queueIgnAxis(async () => {
+                if (!signal.aborted && ignAxisMapReady) await sdk.Map.removeAllFeaturesFromLayer({ layerName: IGN_AXIS_LAYER });
+            });
+            if (signal.aborted) return;
+            const network = searchRouteType;
+            const municipal = network === "C";
+            if (localize) {
+                if (ui.pr2.value.trim() && !ui.pr.value.trim()) throw new Error(tr("communeFirstMissing"));
+                mode = ui.pr2.value.trim() ? "range" : ui.pr.value.trim() ? "point" : "whole";
+            }
+            let axis = normalizeSearchAxis(ui.axis.value, network);
+            const national = network === "A" || network === "N";
+            const department = network === "D" || municipal ? Core.normalizeDepartmentCode(ui.department.value)
+                : national && mode === "range" && ui.ignAxisDepartment?.value ? Core.normalizeDepartmentCode(ui.ignAxisDepartment.value) : "";
+            const manager = network === "I" ? String(ui.manager?.value || "").trim() : "";
+            if (network === "I" && !manager) throw new Error(tr("axisManager"));
+            if (network === "I") {
+                axis = ignIntercoReference(ui.axis.value);
+                const official = intercommunalAxesByManager.get(manager) || await loadIntercommunalAxes(manager);
+                if (signal.aborted) return;
+                if (!official.includes(axis)) {
+                    const normalized = Core.normalizeIntercommunalAxis(axis);
+                    if (official.includes(normalized)) axis = normalized;
+                    else if (/^RM\d/.test(normalized) && official.includes(normalized.slice(1))) axis = normalized.slice(1);
+                }
+            }
+            const commune = municipal ? await resolveMunicipality(ui.commune.value, department) : null;
+            if (signal.aborted) return;
+            const scope = { network, axis, department, manager, commune };
+            let from, to;
+            if (mode === "range") {
+                if (!ui.pr.value.trim() || !ui.pr2.value.trim()) throw new Error(tr("axisTwoPr"));
+                from = Core.parsePr(ui.pr.value);
+                to = Core.parsePr(ui.pr2.value);
+            }
+            if (mode === "point") from = Core.parsePr(ui.pr.value);
+            const side = ui.side.value;
+            const label = [commune ? commune.name + " (" + commune.code + ")" : department || manager, axis,
+                from && ("PR " + from.formatted + (to ? " → " + to.formatted : "")),
+                from && side ? tr(side === "G" ? "axisSide2" : "axisSide1") : national && !from ? tr("axisBoth") : ""].filter(Boolean).join(" · ");
+            setStatus(tr("axisLoading") + " · " + label);
+            const dataMode = mode === "point" ? (from.offset ? "range" : "points") : mode;
+            const data = await readIgnAxisData(dataMode, scope, signal);
+            if (signal.aborted) return;
+            let result;
+            if (mode === "whole") {
+                result = await wholeIgnAxisDisplay(data, scope, signal);
+            } else if (mode === "point" && !from.offset) {
+                result = municipalMarkerResult(data, from, side);
+            } else if (mode === "point") {
+                const base = Core.parsePr(from.base + "+000");
+                const path = checkMunicipalPath(clipIgnAxis(data, base, from, side), ignAxisCache);
+                result = { lines: [], gaps: [], markers: [path.markers[1]] };
+            } else {
+                result = clipIgnAxis(data, from, to, side);
+                if (municipal) checkMunicipalPath(result, ignAxisCache);
+            }
+            if (signal.aborted) return;
+            const features = result.lines.map((coordinates, i) => ({ id: "ign-axis-" + i, type: "Feature",
+                geometry: { type: "LineString", coordinates }, properties: { kind: "axis" } }));
+            result.gaps.forEach((coordinates, i) => features.push({ id: "ign-axis-gap-" + i, type: "Feature",
+                geometry: { type: "LineString", coordinates }, properties: { kind: "gap" } }));
+            result.markers.forEach(({ coordinate, label }, i) => features.push({ id: "ign-axis-pr-" + i,
+                type: "Feature", geometry: { type: "Point", coordinates: coordinate }, properties: { kind: "endpoint", label } }));
+            await queueIgnAxis(async () => {
+                if (signal.aborted) return;
+                await ensureIgnAxisLayer();
+                if (signal.aborted) return;
+                await sdk.Map.addFeaturesToLayer({ layerName: IGN_AXIS_LAYER, features });
+                if (signal.aborted) return;
+                if (ignAxisVisibilityRevision === visibilityRevision) {
+                    await sdk.LayerSwitcher.setLayerCheckboxChecked({ name: IGN_AXIS_CHECKBOX, isChecked: true });
+                }
+                const visible = await sdk.LayerSwitcher.isLayerCheckboxChecked({ name: IGN_AXIS_CHECKBOX });
+                await sdk.Map.setLayerVisibility({ layerName: IGN_AXIS_LAYER, visibility: visible });
+                if (!signal.aborted) {
+                    const detail = result.gaps.length ? tr("axisGaps") + " (" + result.gaps.length + ")"
+                        : result.missingOrder ? tr("axisOrderMissing") : tr("axisLoaded");
+                    if (localize) {
+                        const view = getMapView([...result.lines.flat(), ...result.markers.map(m => m.coordinate)]);
+                        await sdk.Map.setMapCenter({ lonLat: view.center, zoomLevel: view.zoomLevel });
+                        if (signal.aborted) return;
+                    }
+                    const dates = dataMode === "whole" ? ignAxisCache.wholeDates
+                        : dataMode === "points" ? ignAxisCache.pointDates : ignAxisCache.rangeDates;
+                    const attribution = sourceUiText("IGN BD TOPO · Mise à jour des objets consultés", "IGN BD TOPO · Updates of queried features");
+                    setStatus(label + " · " + detail + "\n" + attribution + " : " + formatSourceDates(dates), "success");
+                }
+            });
+        } catch (error) {
+            if (!signal.aborted) {
+                setStatus(error.message || String(error), "error");
+                controller.abort();
+                if (ignAxisMapReady) await queueIgnAxis(async () => {
+                    if (ignAxisRequest === controller) await sdk.Map.removeAllFeaturesFromLayer({ layerName: IGN_AXIS_LAYER });
+                }).catch(cleanupError => console.warn(SCRIPT_NAME, cleanupError));
+            }
+        } finally {
+            if (ignAxisRequest === controller) {
+                ignAxisRequest = null;
+                updateSearchActions();
+            }
+        }
+    }
+
     function bindLayerCheckboxEvents() {
         if (layerCheckboxBound) return;
         sdk.Events.on({
@@ -6863,6 +7935,12 @@
                     } catch (error) {
                         // Non bloquant.
                     }
+                } else if (detail.name === IGN_AXIS_CHECKBOX) {
+                    ignAxisVisibilityRevision++;
+                    observeAsync(queueIgnAxis(async () => {
+                        const visible = await sdk.LayerSwitcher.isLayerCheckboxChecked({ name: IGN_AXIS_CHECKBOX });
+                        await sdk.Map.setLayerVisibility({ layerName: IGN_AXIS_LAYER, visibility: visible });
+                    }), "visibilité de l’axe IGN");
                 } else if (detail.name === PR_INDEX_CHECKBOX) {
                     observeAsync(setPrIndexLayerEnabled(Boolean(detail.checked)), "visibilité des PR");
                 }
@@ -6878,6 +7956,7 @@
             ui.root.style.setProperty("--wme-pr-result-panel-title", appearanceSettings.resultPanelTitleColor);
             ui.root.style.setProperty("--wme-pr-result-panel-text", appearanceSettings.resultPanelTextColor);
         }
+        await redrawIgnAxisAppearance();
         for (const [layerName, opacity] of [
             [RESULT_LAYER, appearanceSettings.resultOpacity],
             [PR_INDEX_LAYER, appearanceSettings.prOpacity],
@@ -7489,13 +8568,19 @@
             return;
         }
         locateInProgress = true;
-        ui.locate.disabled = true;
+        updateSearchActions();
         ui.result.hidden = true;
         if (ui.resultActions) ui.resultActions.hidden = true;
         if (ui.mapCommentEditor) ui.mapCommentEditor.hidden = true;
         latestResult = null;
         setStatus("Préparation de la recherche…", "info");
         try {
+            if (!external && searchRouteType === "C") {
+                const revision = searchInputRevision;
+                await clearResult();
+                if (revision === searchInputRevision) await showIgnAxis("search");
+                return;
+            }
             const requestedAxis = external ? options.axis : ui.axis.value;
             const networkType = external ? Core.routeFamilyFromAxis(requestedAxis) : searchRouteType;
             if (external && !["A", "D", "N", "I"].includes(networkType)) {
@@ -7786,7 +8871,7 @@
             if (external) throw error;
         } finally {
             locateInProgress = false;
-            ui.locate.disabled = false;
+            updateSearchActions();
         }
     }
 
@@ -7885,7 +8970,7 @@
     }
 
     async function createMapCommentFromResult() {
-        if (!latestResult?.results?.length) return;
+        if (!latestResult?.results?.length || ui.mapCommentCreate.disabled) return;
         const mapComments = sdk?.DataModel?.MapComments;
         if (!mapComments?.addComment) {
             setStatus("Le module Map Comments du SDK WME n’est pas disponible.", "error");
@@ -7896,23 +8981,16 @@
             const subject = String(ui.mapCommentSubject.value || "").trim().substring(0, 30);
             if (!subject) throw new Error("Le sujet de la note de carte est obligatoire.");
             const body = String(ui.mapCommentBody.value || "").substring(0, 2000);
-            const requestedEndDate = mapCommentEndDateFromControls();
-            const wantsNoExpiration = requestedEndDate === null;
-            const effectiveEndDate = wantsNoExpiration
-                ? Date.now() + 365 * 24 * 60 * 60 * 1000
-                : requestedEndDate;
-            const geometry = mapCommentGeometryForResult(latestResult);
-            const created = await mapComments.addComment({ subject, body, geometry, endDate: effectiveEndDate });
-            if (!created?.id) throw new Error("WME n’a pas renvoyé l’identifiant de la note créée.");
-            let noExpirationApplied = !wantsNoExpiration;
-            if (wantsNoExpiration && mapComments.updateComment) {
-                try {
-                    await mapComments.updateComment({ mapCommentId: String(created.id), endDate: null });
-                    noExpirationApplied = true;
-                } catch (error) {
-                    console.warn(`${SCRIPT_NAME}: suppression de l’expiration impossible`, error);
-                }
+            const endDate = mapCommentEndDateFromControls();
+            const result = latestResult;
+            if (!await sdk.Editing.isEditingAllowed()) {
+                setStatus(sourceUiText("WME n’autorise pas l’édition dans cette vue.", "WME does not allow editing in this view."), "warning");
+                return;
             }
+            if (latestResult !== result || ui.mapCommentEditor.hidden) return;
+            const geometry = mapCommentGeometryForResult(result);
+            const created = await mapComments.addComment({ subject, body, geometry, endDate });
+            if (!created?.id) throw new Error("WME n’a pas renvoyé l’identifiant de la note créée.");
             try {
                 await sdk.Editing.setSelection({
                     selection: { objectType: "mapComment", ids: [String(created.id)] },
@@ -7921,12 +8999,11 @@
                 console.warn(`${SCRIPT_NAME}: note créée mais sélection automatique impossible`, error);
             }
             closeMapCommentEditor();
-            setStatus(
-                wantsNoExpiration && !noExpirationApplied
-                    ? `Note de carte créée (${created.id}), mais la suppression de l’expiration a échoué : vérifiez-la avant d’enregistrer.`
-                    : `Note de carte créée (${created.id}). Pensez à enregistrer les modifications dans WME.`,
-                wantsNoExpiration && !noExpirationApplied ? "warning" : "success",
-            );
+            if (endDate === null && created.endDate != null) {
+                setStatus(`Note créée (${created.id}). Vérifiez la date d’expiration dans WME avant d’enregistrer.`, "warning");
+            } else {
+                setStatus(`Note de carte créée (${created.id}). Pensez à enregistrer les modifications dans WME.`, "success");
+            }
         } catch (error) {
             console.error(`${SCRIPT_NAME}: création de note de carte`, error);
             setStatus(error?.message || String(error), "error");
@@ -7984,10 +9061,21 @@
             .wme-pr-data-info .wme-pr-data-info-body p { margin: 4px 0; }
             .wme-pr-data-info a { text-decoration: underline; color: #176ca4; }
             .wme-pr-selection { background: #f3f4f6; border-radius: 5px; margin-bottom: 7px; padding: 6px 7px; font-size: 11px; line-height: 1.25; word-break: break-word; }
+            .wme-pr-commune-warning { margin: 5px 0; padding: 5px 7px; color: #594211; background: #fff6db; border-left: 3px solid #aa7925; line-height: 1.35; }
+            #wme-pr-commune-warning[hidden], #wme-pr-auto-select-label[hidden] { display: none; }
             .wme-pr-route-tabs[hidden] { display: none !important; }
-            .wme-pr-axis-filter-actions[hidden] { display: none !important; }
+            #wme-pr-search-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+            #wme-pr-search-actions .wme-pr-button { min-width: 0; min-height: 34px; padding: 4px 6px; border: 1px solid ${IGN_AXIS_COLOR}; background: #eaf3fa; color: #234e73; font-size: 11px; }
+            #wme-pr-search-actions #wme-pr-locate:enabled { color: white; background: #285d8a; }
+            #wme-pr-search-actions .wme-pr-button:enabled:hover { box-shadow: inset 0 0 0 1px ${IGN_AXIS_COLOR}; }
+            #wme-pr-search-actions .wme-pr-button:focus-visible { outline: 2px solid #245781; outline-offset: 1px; }
+            #wme-pr-search-actions .wme-pr-button:disabled { color: #606971; background: #edf0f2; border-color: #cdd3d8; opacity: 1; cursor: default; }
+            #wme-pr-search-panel > .wme-pr-text-search { margin-top: 7px; }
+            .wme-pr-field-wide { grid-column: 1 / -1; }
+            #wme-pr-search-panel .wme-pr-status { margin-top: 5px; overflow-wrap: anywhere; }
+            #wme-pr-layer-tools { margin-top: 8px; }
             .wme-pr-check[hidden] { display: none !important; }
-            .wme-pr-route-tabs { display: grid; grid-template-columns: .7fr .7fr .7fr 1.9fr; gap: 3px; margin: 0 0 6px; }
+            .wme-pr-route-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(48px, 1.22fr); gap: 3px; margin: 0 0 6px; }
             .wme-pr-route-tab { border: 1px solid #aab0b6; border-radius: 4px; padding: 5px 3px; background: #fff; color: #3c4043; cursor: pointer; font-size: 11px; font-weight: 700; line-height: 1.1; }
             .wme-pr-route-tab[aria-selected="true"] { border-color: #008c95; background: #dff7f7; color: #006d73; }
             .wme-pr-route-tab:focus-visible { outline: 2px solid #00a8a8; outline-offset: 1px; }
@@ -8019,6 +9107,8 @@
             .wme-pr-settings > :not(summary) { margin-left: 10px; margin-right: 10px; }
             .wme-pr-settings .wme-pr-field { font-weight: 500; }
             .wme-pr-settings-group { margin-top: 10px; margin-bottom: 10px; border: 1px solid #e0e5e9; border-radius: 7px; padding: 9px; background: #fbfcfd; }
+            .wme-pr-settings .wme-pr-ign-style-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+            .wme-pr-ign-style-sample { display: inline-block; flex: 0 0 48px; }
             .wme-pr-settings-group:first-of-type { margin-top: 10px; }
             .wme-pr-settings-group > strong { display: block; margin: -9px -9px 8px; padding: 7px 9px; border-bottom: 1px solid #e0e5e9; border-radius: 7px 7px 0 0; background: #f1f4f6; font-size: 12px; }
             .wme-pr-settings-theme-interface { border-color: #d6e5f2; background: #f8fbfe; }
@@ -8053,9 +9143,6 @@
             .wme-pr-range-row output { color: #5f6368; font-size: 11px; text-align: right; }
             .wme-pr-check { display: flex; gap: 7px; align-items: center; margin: 9px 0; font-weight: 500; }
             #wme-pr-search-panel > .wme-pr-check { gap: 5px; margin: 5px 0; font-size: 10.5px; line-height: 1.2; }
-            #wme-pr-search-panel > .wme-pr-axis-filter-actions { margin: 5px 0 4px; }
-            #wme-pr-search-panel > .wme-pr-axis-filter-actions .wme-pr-button,
-            #wme-pr-search-panel > #wme-pr-locate { min-height: 32px; padding: 6px 9px; font-size: 11px; }
             .wme-pr-check input { width: auto; margin: 0; }
             .wme-pr-settings-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
             .wme-pr-connection-ready { margin: 8px 0 2px; border-radius: 5px; padding: 8px; background: #e7f7ec; color: #176b35; font-weight: 600; }
@@ -8072,11 +9159,10 @@
             .wme-pr-result strong { display: block; margin-bottom: 6px; color: var(--wme-pr-result-panel-title, #202124); }
             .wme-pr-result pre { white-space: pre-wrap; font: 12px/1.45 Arial, sans-serif; margin: 0 0 10px; color: var(--wme-pr-result-panel-text, #3c4043); }
             .wme-pr-result-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin: 6px 0 0; }
-            .wme-pr-axis-filter-actions { display: grid; grid-template-columns: 1fr; gap: 5px; margin: 7px 0 5px; }
             .wme-pr-axis-filter-banner { display: flex; align-items: center; justify-content: space-between; gap: 7px; margin: 5px 0 8px; padding: 7px 8px; border: 1px solid #8ab4f8; border-radius: 6px; background: rgba(138, 180, 248, .12); font-size: 11px; }
             .wme-pr-axis-filter-banner[hidden] { display: none !important; }
             .wme-pr-axis-filter-banner strong { min-width: 0; overflow-wrap: anywhere; }
-            .wme-pr-axis-filter-banner .wme-pr-button { width: auto; flex: 0 0 auto; padding: 4px 7px; }
+            .wme-pr-axis-filter-banner .wme-pr-button { width: auto; flex: 0 0 auto; min-height: 28px; padding: 4px 6px; font-size: 11px; }
             .wme-pr-result-actions[hidden] { display: none !important; }
             .wme-pr-result-actions .wme-pr-button { width: 100%; height: 38px; min-height: 38px; min-width: 0; padding: 0 4px; white-space: nowrap; font-size: 9px; line-height: 1; }
             .wme-pr-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
@@ -8270,10 +9356,10 @@
         keepFloatingHostInsideViewport();
     }
 
-    function buildDepartmentOptions() {
+    function buildDepartmentOptions(selectAin = true) {
         return DEPARTMENTS_BY_REGION.map(([region, departments]) => (
             `<optgroup label="${region}">`
-            + departments.map(([code, name]) => `<option value="${code}"${code === "01" ? " selected" : ""}>${code} — ${name}</option>`).join("")
+            + departments.map(([code, name]) => `<option value="${code}"${selectAin && code === "01" ? " selected" : ""}>${code} — ${name}</option>`).join("")
             + "</optgroup>"
         )).join("");
     }
@@ -8323,67 +9409,69 @@
                     </div>
                 </div>
                 <div id="wme-pr-search-panel" class="wme-pr-view">
-                <details id="wme-pr-data-info" class="wme-pr-data-info">
-                    <summary id="wme-pr-data-info-title">Sources et confidentialité</summary>
-                    <div class="wme-pr-data-info-body">
-                        <p id="wme-pr-data-origin"></p>
-                        <p><a id="wme-pr-data-ign-link" href="${IGN_BDTOPO_CATALOG_URL}" target="_blank" rel="noopener noreferrer">Source officielle IGN — BD TOPO®</a> · <a id="wme-pr-data-license-link" href="${OPEN_LICENSE_URL}" target="_blank" rel="noopener noreferrer">Licence Ouverte 2.0</a></p>
-                        <p id="wme-pr-data-server"></p>
-                        <p id="wme-pr-data-network"></p>
-                        <p id="wme-pr-data-local"></p>
-                    </div>
-                </details>
-                <div id="wme-pr-selection" class="wme-pr-selection">Segment sélectionné : facultatif</div>
                 <div id="wme-pr-route-tabs" class="wme-pr-route-tabs" role="tablist" aria-label="Type de route">
+                    <button type="button" class="wme-pr-route-tab" data-route-type="C" role="tab">Cxx</button>
                     <button type="button" class="wme-pr-route-tab" data-route-type="D" role="tab">Dxx</button>
                     <button type="button" class="wme-pr-route-tab" data-route-type="N" role="tab">Nxx</button>
                     <button type="button" class="wme-pr-route-tab" data-route-type="A" role="tab">Axx</button>
-                    <button type="button" class="wme-pr-route-tab" data-route-type="I" role="tab">Intercommunales</button>
+                    <button type="button" class="wme-pr-route-tab" data-route-type="I" role="tab" title="Routes intercommunales et métropolitaines">Interco</button>
                 </div>
-                <details id="wme-pr-text-search" class="wme-pr-text-search">
-                    <summary id="wme-pr-text-search-label">Recherche depuis un texte</summary>
-                    <textarea id="wme-pr-text-search-input" spellcheck="false" placeholder="Ex. D1084 — travaux du PR 35+250 au PR 37+1350"></textarea>
-                    <button id="wme-pr-text-search-action" class="wme-pr-button wme-pr-button-secondary" type="button">Analyser et rechercher</button>
-                </details>
+                <div id="wme-pr-selection" class="wme-pr-selection" hidden></div>
                 <div class="wme-pr-search-grid">
                     <label id="wme-pr-department-field" class="wme-pr-field">Département
                         <select id="wme-pr-department">${buildDepartmentOptions()}</select>
+                    </label>
+                    <label id="wme-pr-commune-field" class="wme-pr-field" hidden>Commune
+                        <input id="wme-pr-commune" type="text" list="wme-pr-communes" placeholder="Nom ou code INSEE" autocomplete="off">
+                        <datalist id="wme-pr-communes"></datalist>
+                    </label>
+                    <label id="wme-pr-manager-field" class="wme-pr-field" hidden>Gestionnaire / territoire
+                        <select id="wme-pr-manager"><option value="">— Choisir un gestionnaire / territoire —</option></select>
+                    </label>
+                    <label class="wme-pr-field" id="wme-pr-ign-department-field" hidden>Département des PR (facultatif)
+                        <select id="wme-pr-ign-department"><option value="" selected>Tous</option>${buildDepartmentOptions(false)}</select>
                     </label>
                     <label id="wme-pr-axis-field" class="wme-pr-field">Axe
                         <input id="wme-pr-axis" type="text" list="" autocomplete="off" spellcheck="false" placeholder="D62">
                         <datalist id="wme-pr-intercommunal-axis-list"></datalist>
                     </label>
-                    <label id="wme-pr-manager-field" class="wme-pr-field" hidden>Gestionnaire / territoire
-                        <select id="wme-pr-manager"><option value="">— Choisir un gestionnaire / territoire —</option></select>
-                    </label>
                     <label id="wme-pr-side-field" class="wme-pr-field">Chaussée / sens — facultatif
                         <select id="wme-pr-side"></select>
                     </label>
+                </div>
+                <div class="wme-pr-search-grid" id="wme-pr-pr-pair">
                     <label id="wme-pr-pr-field" class="wme-pr-field">Premier PR
-                        <input id="wme-pr-value" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" pattern="[0-9]+\+[0-9]{3,4}" title="Format obligatoire : 65+352 ou 65+1350" placeholder="65+352">
+                        <input id="wme-pr-value" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" pattern="[0-9]+[+][0-9]{3,4}" title="Format obligatoire : 65+352 ou 65+1350" placeholder="65+352">
                     </label>
                     <label id="wme-pr-pr2-field" class="wme-pr-field">Deuxième PR
-                        <input id="wme-pr-value-2" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" pattern="[0-9]+\+[0-9]{3,4}" title="Format obligatoire : 67+120 ou 67+1350" placeholder="67+120">
+                        <input id="wme-pr-value-2" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" pattern="[0-9]+[+][0-9]{3,4}" title="Format obligatoire : 67+120 ou 67+1350" placeholder="67+120">
                     </label>
                 </div>
-                <label id="wme-pr-auto-select-label" class="wme-pr-check"><input id="wme-pr-auto-select" type="checkbox"> Sélectionner automatiquement le segment du PR ou tous les segments de la zone</label>
-                <p id="wme-pr-search-help" class="wme-pr-help">Le sens permet de forcer une chaussée ; sinon la branche cohérente la plus proche est choisie. Le deuxième PR permet d’afficher une zone sur le même axe. Les PR doivent être saisis au format 52+000 ou 60+007.</p>
-                <div id="wme-pr-axis-filter-actions" class="wme-pr-axis-filter-actions">
-                    <button id="wme-pr-axis-filter-apply" class="wme-pr-button wme-pr-button-secondary" type="button" title="N’afficher sur le calque général que les PR de cet axe">Afficher uniquement cet axe</button>
+                <p class="wme-pr-commune-warning" id="wme-pr-commune-warning" hidden></p>
+                <label id="wme-pr-auto-select-label" class="wme-pr-check"><input id="wme-pr-auto-select" type="checkbox"> Sélectionner les segments WME trouvés</label>
+                <p id="wme-pr-search-help" class="wme-pr-help">Saisissez un PR (ex. 52+000) ou deux PR pour localiser une zone.</p>
+                <details id="wme-pr-text-search" class="wme-pr-text-search">
+                    <summary id="wme-pr-text-search-label">Recherche depuis un texte</summary>
+                    <textarea id="wme-pr-text-search-input" spellcheck="false" placeholder="Ex. D1084 — travaux du PR 35+250 au PR 37+1350"></textarea>
+                    <button id="wme-pr-text-search-action" class="wme-pr-button wme-pr-button-secondary" type="button">Analyser et rechercher</button>
+                </details>
+                <div id="wme-pr-search-actions" role="group" aria-describedby="wme-pr-search-help">
+                    <button id="wme-pr-locate" type="button" class="wme-pr-button" data-pr-form-label="modeLocate" disabled>Localiser</button>
+                    <button id="wme-pr-axis-filter-apply" type="button" class="wme-pr-button" data-pr-form-label="filterAxis" disabled>Afficher uniquement les PR de cet axe</button>
+                    <button id="wme-pr-draw-whole" type="button" class="wme-pr-button" data-pr-form-label="modeWhole" disabled>Tracer l’axe entier</button>
+                    <button id="wme-pr-draw-range" type="button" class="wme-pr-button" data-pr-form-label="modeRange" disabled>Tracer entre deux PR</button>
                 </div>
                 <div id="wme-pr-axis-filter-banner" class="wme-pr-axis-filter-banner" hidden>
                     <strong id="wme-pr-axis-filter-label"></strong>
                     <button id="wme-pr-axis-filter-clear" class="wme-pr-button wme-pr-button-secondary" type="button">Afficher tous les PR</button>
                 </div>
-                <button id="wme-pr-locate" class="wme-pr-button wme-pr-button-primary" type="button">Rechercher et localiser</button>
+                <div id="wme-pr-status" class="wme-pr-status wme-pr-status-info" role="status" hidden></div>
                 <div id="wme-pr-result-actions" class="wme-pr-result-actions" hidden>
                     <button id="wme-pr-map-comment-open" class="wme-pr-button wme-pr-button-secondary" type="button" title="Ajouter une note de carte">Ajouter une note</button>
                     <button id="wme-pr-copy" class="wme-pr-button wme-pr-button-secondary" type="button" title="Copier le permalink">Copier le permalink</button>
                     <a id="wme-pr-permalink" class="wme-pr-button wme-pr-link-button" href="#" target="_blank" rel="noopener noreferrer" title="Ouvrir le permalink">Ouvrir le permalink</a>
                     <button id="wme-pr-clear-result" class="wme-pr-button wme-pr-button-secondary" type="button" title="Vider le résultat">Vider le résultat</button>
                 </div>
-                <div id="wme-pr-index-status" class="wme-pr-layer-status wme-pr-layer-status-info">Calque général des PR : désactivé. Activez « ${PR_INDEX_CHECKBOX} » dans les calques WME.</div>
-                <div id="wme-pr-status" class="wme-pr-status wme-pr-status-info">Choisissez le type de route, l’axe et le premier PR.</div>
                 <div id="wme-pr-result" class="wme-pr-result" hidden>
                     <strong id="wme-pr-result-title"></strong>
                     <pre id="wme-pr-result-details"></pre>
@@ -8414,6 +9502,22 @@
                         </div>
                     </div>
                 </div>
+                <details id="wme-pr-layer-tools" class="wme-pr-data-info">
+                    <summary data-pr-form-label="prLayerTools">Calque des points repères</summary>
+                    <div class="wme-pr-data-info-body">
+                        <div id="wme-pr-index-status" class="wme-pr-layer-status wme-pr-layer-status-info">Calque général des PR : désactivé. Activez « ${PR_INDEX_CHECKBOX} » dans les calques WME.</div>
+                    </div>
+                </details>
+                <details id="wme-pr-data-info" class="wme-pr-data-info">
+                    <summary id="wme-pr-data-info-title">Sources et confidentialité</summary>
+                    <div class="wme-pr-data-info-body">
+                        <p id="wme-pr-data-origin"></p>
+                        <p><a id="wme-pr-data-ign-link" href="${IGN_BDTOPO_CATALOG_URL}" target="_blank" rel="noopener noreferrer">Source officielle IGN — BD TOPO®</a> · <a id="wme-pr-data-license-link" href="${OPEN_LICENSE_URL}" target="_blank" rel="noopener noreferrer">Licence Ouverte 2.0</a></p>
+                        <p id="wme-pr-data-server"></p>
+                        <p id="wme-pr-data-network"></p>
+                        <p id="wme-pr-data-local"></p>
+                    </div>
+                </details>
                 </div>
                 <div id="wme-pr-customization-panel" class="wme-pr-view wme-pr-customization-panel" hidden>
                 <p class="wme-pr-customization-heading">Les réglages remplacent temporairement le panneau de recherche. Utilisez « Retour » pour revenir au localisateur.</p>
@@ -8495,6 +9599,39 @@
                             <label>Détails <input id="wme-pr-result-panel-text-color" type="color"></label>
                         </div>
                         <p class="wme-pr-help">Ces couleurs s’appliquent au bloc de résultat affiché sous la recherche.</p>
+                    </div>
+                </details>
+                <details id="wme-pr-ign-settings" class="wme-pr-settings">
+                    <summary data-ign-axis-i18n="ignAxisSettings">Tracé des axes IGN</summary>
+                    <div class="wme-pr-settings-group">
+                        <strong class="wme-pr-ign-style-title"><span data-ign-axis-i18n="ignAxisOfficial">Tracé IGN</span><span id="wme-pr-ign-axis-sample" class="wme-pr-ign-style-sample" aria-hidden="true"></span></strong>
+                        <div class="wme-pr-color-grid">
+                            <label><span data-ign-axis-i18n="lineColor">Couleur</span><input id="wme-pr-ign-axis-color" type="color"></label>
+                        </div>
+                        <label class="wme-pr-field" for="wme-pr-ign-axis-width"><span data-ign-axis-i18n="lineWidth">Épaisseur du tracé</span>
+                            <span class="wme-pr-range-row"><input id="wme-pr-ign-axis-width" type="range" min="1" max="12" step="1"><output id="wme-pr-ign-axis-width-output" for="wme-pr-ign-axis-width"></output></span>
+                        </label>
+                        <label class="wme-pr-field" for="wme-pr-ign-axis-opacity"><span data-ign-axis-i18n="opacity">Opacité</span>
+                            <span class="wme-pr-range-row"><input id="wme-pr-ign-axis-opacity" type="range" min="0" max="100" step="5"><output id="wme-pr-ign-axis-opacity-output" for="wme-pr-ign-axis-opacity"></output></span>
+                        </label>
+                    </div>
+                    <div class="wme-pr-settings-group">
+                        <strong class="wme-pr-ign-style-title"><span data-ign-axis-i18n="ignAxisGap">Liaisons entre sections</span><span id="wme-pr-ign-gap-sample" class="wme-pr-ign-style-sample" aria-hidden="true"></span></strong>
+                        <div class="wme-pr-color-grid">
+                            <label><span data-ign-axis-i18n="lineColor">Couleur</span><input id="wme-pr-ign-gap-color" type="color"></label>
+                        </div>
+                        <label class="wme-pr-field" for="wme-pr-ign-gap-width"><span data-ign-axis-i18n="lineWidth">Épaisseur du tracé</span>
+                            <span class="wme-pr-range-row"><input id="wme-pr-ign-gap-width" type="range" min="1" max="12" step="1"><output id="wme-pr-ign-gap-width-output" for="wme-pr-ign-gap-width"></output></span>
+                        </label>
+                        <label class="wme-pr-field" for="wme-pr-ign-gap-opacity"><span data-ign-axis-i18n="opacity">Opacité</span>
+                            <span class="wme-pr-range-row"><input id="wme-pr-ign-gap-opacity" type="range" min="0" max="100" step="5"><output id="wme-pr-ign-gap-opacity-output" for="wme-pr-ign-gap-opacity"></output></span>
+                        </label>
+                        <label class="wme-pr-field"><span data-ign-axis-i18n="linePattern">Motif</span>
+                            <select id="wme-pr-ign-gap-pattern">
+                                <option value="dot" data-ign-axis-i18n="dotted">Pointillés</option>
+                                <option value="dash" data-ign-axis-i18n="dashed">Tirets</option>
+                            </select>
+                        </label>
                     </div>
                 </details>
                 <details class="wme-pr-settings wme-pr-settings-theme-index">
@@ -8604,13 +9741,34 @@
             prField: tabPane.querySelector("#wme-pr-pr-field"),
             pr2Field: tabPane.querySelector("#wme-pr-pr2-field"),
             autoSelectLabel: tabPane.querySelector("#wme-pr-auto-select-label"),
-            axisFilterActions: tabPane.querySelector("#wme-pr-axis-filter-actions"),
+            ignAxisSettings: tabPane.querySelector("#wme-pr-ign-settings"),
+            ignAxisColor: tabPane.querySelector("#wme-pr-ign-axis-color"),
+            ignAxisWidth: tabPane.querySelector("#wme-pr-ign-axis-width"),
+            ignAxisWidthOutput: tabPane.querySelector("#wme-pr-ign-axis-width-output"),
+            ignAxisOpacity: tabPane.querySelector("#wme-pr-ign-axis-opacity"),
+            ignAxisOpacityOutput: tabPane.querySelector("#wme-pr-ign-axis-opacity-output"),
+            ignAxisSample: tabPane.querySelector("#wme-pr-ign-axis-sample"),
+            ignGapColor: tabPane.querySelector("#wme-pr-ign-gap-color"),
+            ignGapWidth: tabPane.querySelector("#wme-pr-ign-gap-width"),
+            ignGapWidthOutput: tabPane.querySelector("#wme-pr-ign-gap-width-output"),
+            ignGapOpacity: tabPane.querySelector("#wme-pr-ign-gap-opacity"),
+            ignGapOpacityOutput: tabPane.querySelector("#wme-pr-ign-gap-opacity-output"),
+            ignGapSample: tabPane.querySelector("#wme-pr-ign-gap-sample"),
+            ignGapPattern: tabPane.querySelector("#wme-pr-ign-gap-pattern"),
+            drawWhole: tabPane.querySelector("#wme-pr-draw-whole"),
+            drawRange: tabPane.querySelector("#wme-pr-draw-range"),
+            ignAxisDepartmentField: tabPane.querySelector("#wme-pr-ign-department-field"),
+            ignAxisDepartment: tabPane.querySelector("#wme-pr-ign-department"),
             departmentField: tabPane.querySelector("#wme-pr-department-field"),
             department: tabPane.querySelector("#wme-pr-department"),
             textSearchBlock: tabPane.querySelector("#wme-pr-text-search"),
             textSearchLabel: tabPane.querySelector("#wme-pr-text-search-label"),
             textSearchInput: tabPane.querySelector("#wme-pr-text-search-input"),
             textSearchAction: tabPane.querySelector("#wme-pr-text-search-action"),
+            communeField: tabPane.querySelector("#wme-pr-commune-field"),
+            commune: tabPane.querySelector("#wme-pr-commune"),
+            communeList: tabPane.querySelector("#wme-pr-communes"),
+            communeWarning: tabPane.querySelector("#wme-pr-commune-warning"),
             managerField: tabPane.querySelector("#wme-pr-manager-field"),
             manager: tabPane.querySelector("#wme-pr-manager"),
             axis: tabPane.querySelector("#wme-pr-axis"),
@@ -8721,7 +9879,7 @@
         ui.displayMode.value = displayMode;
         currentLanguage = loadLanguageSetting();
         const savedRouteType = String(readSetting(SETTINGS_SEARCH_ROUTE_TYPE_KEY) || "D").toUpperCase();
-        searchRouteType = ["A", "D", "N", "I"].includes(savedRouteType) ? savedRouteType : "D";
+        searchRouteType = ["C", "A", "D", "N", "I"].includes(savedRouteType) ? savedRouteType : "D";
         setSearchRouteType(searchRouteType, { preserveAxis: true });
         ui.autoSelect.checked = readSetting(SETTINGS_AUTO_SELECT_KEY) === "1";
         try {
@@ -8741,7 +9899,32 @@
         applyLanguageUi();
         for (const routeTab of ui.routeTabs) {
             routeTab.addEventListener("click", () => setSearchRouteType(routeTab.dataset.routeType));
+            routeTab.addEventListener("keydown", event => {
+                const tabs = ui.routeTabs, index = tabs.indexOf(routeTab);
+                const next = { ArrowRight: (index + 1) % tabs.length, ArrowLeft: (index + tabs.length - 1) % tabs.length,
+                    Home: 0, End: tabs.length - 1 }[event.key];
+                if (next === undefined) return;
+                event.preventDefault();
+                tabs[next].click();
+                tabs[next].focus();
+            });
         }
+        ui.commune.addEventListener("focus", () => observeAsync(suggestMunicipalities(), "communes IGN"));
+        ui.department.addEventListener("change", () => {
+            ui.commune.value = "";
+            ui.communeList.replaceChildren();
+            delete ui.communeList.dataset.department;
+        });
+        const searchFields = [ui.department, ui.commune, ui.axis, ui.pr, ui.pr2, ui.side, ui.ignAxisDepartment, ui.manager];
+        for (const eventName of ["input", "change"]) {
+            ui.searchPanel.addEventListener(eventName, event => {
+                if (!searchFields.includes(event.target)) return;
+                searchInputRevision++;
+                cancelPendingAxis();
+                updateSearchActions();
+            });
+        }
+        ui.textSearchInput.addEventListener("input", updateSearchActions);
         ui.manager.addEventListener("change", () => {
             intercommunalAutoSelectGeneration += 1;
             const manager = String(ui.manager.value || "").trim();
@@ -8754,13 +9937,15 @@
             void locateFromDepartmentalText();
         });
         ui.textSearchInput.addEventListener("keydown", (event) => {
-            if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+            if ((event.ctrlKey || event.metaKey) && event.key === "Enter" && !ui.textSearchAction.disabled) {
                 event.preventDefault();
                 void locateFromDepartmentalText();
             }
         });
-        ui.locate.addEventListener("click", locate);
-        ui.axisFilterApply.addEventListener("click", applyPrIndexAxisFilterFromSearch);
+        ui.locate.addEventListener("click", () => observeAsync(locate(), "localisation"));
+        ui.drawWhole.addEventListener("click", () => observeAsync(showIgnAxis("whole"), "tracé entier"));
+        ui.drawRange.addEventListener("click", () => observeAsync(showIgnAxis("range"), "tracé entre deux PR"));
+        ui.axisFilterApply.addEventListener("click", () => observeAsync(applyPrIndexAxisFilterFromSearch(), "filtre des PR"));
         ui.axisFilterClear.addEventListener("click", clearPrIndexAxisFilter);
         ui.autoSelect.addEventListener("change", () => {
             writeSetting(SETTINGS_AUTO_SELECT_KEY, ui.autoSelect.checked ? "1" : "0");
@@ -8827,6 +10012,12 @@
         ]) {
             control.addEventListener("input", updateAppearanceOutputs);
         }
+        ui.ignAxisSettings.addEventListener("input", updateIgnAxisSamples);
+        ui.ignAxisSettings.addEventListener("change", () => {
+            updateIgnAxisSamples();
+            Object.assign(appearanceSettings, ignAxisAppearanceFromControls());
+            observeAsync(redrawIgnAxisAppearance(), "aperçu du tracé IGN");
+        });
         ui.prCartoucheScale.addEventListener("input", previewCartoucheAppearance);
         ui.prCartoucheOpacity.addEventListener("input", previewCartoucheAppearance);
         for (const control of [
@@ -8867,16 +10058,19 @@
                 ui.root.style.setProperty("--wme-pr-result-panel-text", preview.resultPanelTextColor);
             });
         }
-        ui.pr.addEventListener("keydown", (event) => {
-            if (event.key === "Enter") observeAsync(locate(), "recherche PR");
-        });
-        ui.pr2.addEventListener("keydown", (event) => {
-            if (event.key === "Enter") observeAsync(locate(), "recherche PR");
-        });
+        for (const input of [ui.axis, ui.commune, ui.pr, ui.pr2]) {
+            input.addEventListener("keydown", event => {
+                if (event.key === "Enter" && !event.isComposing && !event.repeat) {
+                    event.preventDefault();
+                    ui.locate.click();
+                }
+            });
+        }
         ui.axis.addEventListener("input", () => {
             if (ui.axis.value.trim().toUpperCase() !== ui.axis.dataset.autoValue) delete ui.axis.dataset.autoValue;
             const typedType = routeTypeFromAxis(ui.axis.value);
-            if (typedType && typedType !== searchRouteType) setSearchRouteType(typedType, { preserveAxis: true });
+            const managed = searchRouteType === "I" && typedType === "C" && intercommunalAxesByManager.get(ui.manager.value)?.includes(ui.axis.value.trim().toUpperCase());
+            if (typedType && typedType !== searchRouteType && !managed) setSearchRouteType(typedType, { preserveAxis: true });
             refreshSearchSideOptions();
         });
         applyDisplayMode(displayMode);

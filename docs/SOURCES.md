@@ -1,4 +1,4 @@
-# Sources — WME Localisateur de PR France 1.2.7
+# Sources — WME Localisateur de PR France 1.3.0
 
 ## Références officielles
 
@@ -9,6 +9,20 @@
 - [Licence Ouverte Etalab 2.0](https://www.data.gouv.fr/pages/legal/licences/etalab-2-0), © IGN.
 
 Recherches, calque, listes de gestionnaires et d’axes interrogent directement ce service, sans autre fournisseur routier. Le script utilise la couche courante, sans date d’édition fixe. Les dates `date_modification` disponibles sont affichées ; leur absence est indiquée.
+
+## Calque Axe IGN
+
+Pour Cxx, la couche `BDTOPO_V3:commune` fournit les noms officiels, les codes INSEE et le contour de la commune choisie. Les tronçons de route sont filtrés sur les codes INSEE des côtés gauche et droit. Le script compare le numéro communal, ou une référence explicite dans le nom BAN, le nom collaboratif ou l’alias du côté correspondant. Une voie sans référence communale explicite ne peut pas être retrouvée par son numéro.
+
+Une recherche avec PR exige un repère de la même référence dans le contour communal, à 15 m au plus de la géométrie retenue. Un PR entier peut être affiché sans section de repérage. Pour un déport ou une plage, le script utilise les sections IGN, vérifie les bornes, les sommets et les positions intermédiaires tous les 20 m au plus. Ces tolérances servent au rapprochement de deux couches. Les données Cxx sont peu nombreuses et leur fiabilité varie selon la commune.
+
+Pour Dxx, le mode route entière utilise `BDTOPO_V3:troncon_de_route`, le numéro de route et les codes commune des deux côtés pour limiter la recherche au département. Une route en limite de deux départements peut figurer dans chacun.
+
+Pour Axx, Nxx et Interco / métro, le mode route entière utilise `BDTOPO_V3:route_numerotee_ou_nommee`. Le script conserve toutes les parties de la géométrie officielle. Les Axx et Nxx peuvent traverser plusieurs départements ou gestionnaires. Les axes intercommunaux sont filtrés sur le gestionnaire choisi. Si la référence des PR diffère de la référence de la route, le script recherche aussi les identifiants de routes nommées explicitement rattachés aux sections de ce gestionnaire.
+
+Le mode entre PR utilise `BDTOPO_V3:section_de_points_de_repere` et `BDTOPO_V3:point_de_repere`. Les positions sont calculées sur la géométrie IGN de la section. Le tracé officiel est dessiné en trait plein. Les traits discontinus sont des liaisons indicatives construites localement entre les extrémités de deux sections dont l’ordre est établi. En mode route entière, la continuité est contrôlée à partir des extrémités des tronçons IGN. Les liaisons indicatives servent uniquement à l’affichage.
+
+Le résultat du tracé indique les dates de modification disponibles pour les objets routiers consultés sur l’axe. Si le service fournit plusieurs dates, le panneau affiche la première et la dernière. Si aucune date exploitable n’est disponible, il le signale.
 
 ## Traitements locaux
 

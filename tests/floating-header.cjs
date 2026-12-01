@@ -11,7 +11,9 @@ const ctx=vm.createContext({SCRIPT_ID:'wme_localisateur_pr_fr',root:{document:{
  createElement:tag=>{assert.equal(tag,'style');return element;},
  head:{appendChild:el=>installed.push(el)}
 }}});
-vm.runInContext(source.slice(start,end)+'\naddStyles();',ctx);
+const axisColor = source.match(/const IGN_AXIS_COLOR = "#[0-9a-f]{6}";/i);
+assert(axisColor);
+vm.runInContext(axisColor[0]+'\n'+source.slice(start,end)+'\naddStyles();',ctx);
 assert.equal(installed.length,1);
 const css=element.textContent;
 function body(selector){

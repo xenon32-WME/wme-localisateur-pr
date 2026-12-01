@@ -19,9 +19,9 @@ for(const lang of ['fr','en']){
  }
 }
 assert(extract('    function applyLanguageUi() {','    function normalizeLanguage(').includes('updateDisplayToggleUi()'));
-assert(extract('    function applyDisplayMode(mode) {','    function buildDepartmentOptions() {').includes('updateDisplayToggleUi()'));
+assert(extract('    function applyDisplayMode(mode) {','    function buildDepartmentOptions(').includes('updateDisplayToggleUi()'));
 assert(src.includes('searchRouteType === "A" ? "sideRequired" : "side"'));
-assert(src.includes('searchRouteType === "A" ? tr("motorwayHelp")'));
+assert(src.includes('searchRouteType === "A" && !ui.side.value'));
 const side={options:[],_value:'',replaceChildren(...opts){this.options=opts;this._value=opts[0]?.value??'';}};
 Object.defineProperty(side,'value',{get(){return this._value;},set(x){this._value=this.options.some(o=>o.value===x)?x:'';}});
 const ctx=vm.createContext({ui:{side,axis:{value:'A40'}},searchRouteType:'A',

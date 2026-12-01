@@ -45,12 +45,13 @@ const query=()=>new URL(calls.at(-1).url).searchParams;
  await assert.rejects(()=>t.requestPrData('lookup',{axis:'D1',numbers:'38'}),/modifiées/);
  // Directory is requested once and reused for managers, axes and centroids.
  const manager="Métropole Nice Côte d'Azur";
- replies=[collection([point('m1',{route:'M1',gestionnaire:manager},[7,43]),point('m2',{route:'M1',gestionnaire:manager},[9,45])])];
+ replies=[collection([point('m1',{route:'M1',gestionnaire:manager},[7,43]),point('m2',{route:'M1',gestionnaire:manager},[9,45])]),
+  collection([{type:'Feature',geometry:null,properties:{cleabs:'road',numero:'M37.1',gestionnaire:manager}}])];
  const beforeDirectory=calls.length;
  result=await t.requestPrData('managers');assert.equal(result.data[0].road_manager,manager);
- result=await t.requestPrData('axes',{manager});assert.equal(result.data[0].axis,'M1');
+ result=await t.requestPrData('axes',{manager});assert.deepEqual(Array.from(result.data,r=>r.axis),['M1','M37.1']);
  result=await t.requestPrData('scopes',{axis:'M1'});assert.equal(result.data[0].longitude,8);assert.equal(result.data[0].latitude,44);assert.equal(result.data[0].point_count,2);
- assert.equal(calls.length,beforeDirectory+1);
+ assert.equal(calls.length,beforeDirectory+2);
  replies=[collection()];await t.requestPrData('bbox',{bbox:'6,43,8,45',axis:'M1',manager,network_type:'I'});
  assert.match(query().get('CQL_FILTER'),/gestionnaire='Métropole Nice Côte d''Azur'/);
  // Invalid input never reaches a network destination.
