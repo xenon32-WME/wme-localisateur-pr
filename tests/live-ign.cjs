@@ -23,7 +23,7 @@ async function run(){
  async function check(name,run){const started=Date.now();await run();report.checks.push({name,pass:true,ms:Date.now()-started});console.log(name+': PASS');}
  await check('A40 both sides',async()=>{
   const r=await t.requestPrData('lookup',{axis:'A40',department:'01',numbers:'120,121,122,123,124,125',network_type:'A'},'FR');
-  assert(r.data.some(x=>x.source_updated_at));assert(/\d{4}-\d{2}-\d{2}/.test(t.franceSourceSummary(t.Core.parsePrPayload(r.data))));
+  assert(r.data.some(x=>x.source_updated_at));assert(/\d{4}-\d{2}-\d{2}/.test(t.rememberFranceSourceDates(t.Core.parsePrPayload(r.data))));
   assert.equal(r.data.filter(x=>x.side==='D'&&x.point_type==='PR').length,7);assert.equal(r.data.filter(x=>x.side==='G'&&x.point_type==='PR').length,7);
  });
  await check('D1 terminal PRF38+392',async()=>{

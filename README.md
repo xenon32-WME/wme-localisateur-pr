@@ -1,10 +1,10 @@
-# WME Localisateur de PR France — 1.3.0
+# WME Localisateur de PR France — 1.3.1
 
-Version **1.3.0** du 1er décembre 2026. Localisation des points repères routiers français et affichage des tracés IGN dans Waze Map Editor. Interface en **français et anglais**.
+Version **1.3.1** du 2 décembre 2026. Localisation des points repères routiers français et affichage des tracés IGN dans Waze Map Editor. Interface en **français et anglais**.
 
 ## Installation
 
-1. Télécharger et extraire l’archive [Localisateur_PR_France_1.3.0.zip](dist/Localisateur_PR_France_1.3.0.zip).
+1. Télécharger et extraire l’archive [Localisateur_PR_France_1.3.1.zip](dist/Localisateur_PR_France_1.3.1.zip).
 2. Installer `WME-Localisateur-de-PR-France.user.js` à la place de l’ancienne version.
 3. Ne conserver qu’une installation active et recharger WME.
 4. Autoriser `data.geopf.fr` si le gestionnaire le demande.
@@ -70,7 +70,7 @@ Voir [Sources](docs/SOURCES.md), [Confidentialité](docs/CONFIDENTIALITE.md) et 
 
 ## Développement et distribution
 
-[Note de mise à jour 1.2.7 → 1.3.0](CHANGELOG.md#130--2026-12-01) · [Fiche du script sur Greasy Fork](https://greasyfork.org/fr/scripts/590425) · [Discussion et retours des éditeurs](https://www.waze.com/discuss/t/409725).
+[Note de mise à jour 1.2.7 → 1.3.1](CHANGELOG.md) · [Fiche du script sur Greasy Fork](https://greasyfork.org/fr/scripts/590425) · [Discussion et retours des éditeurs](https://www.waze.com/discuss/t/409725).
 
 ```sh
 node --check WME-Localisateur-de-PR-France.user.js

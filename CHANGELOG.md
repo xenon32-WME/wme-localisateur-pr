@@ -1,5 +1,9 @@
 # Historique — édition France
 
+## 1.3.1 — 2026-12-02
+
+Sur Dxx, Nxx, Axx et Interco / métro, **Localiser** affiche de nouveau le détail du résultat, le permalien et le bouton de création de note après avoir dessiné le repère. Le résultat utilise les dates de modification des PR et des points d’appui fournis par l’IGN, lorsqu’elles sont disponibles. C’est le seul changement fonctionnel depuis la 1.3.0.
+
 ## 1.3.0 — 2026-12-01
 
 ### Nouveautés depuis la 1.2.7
