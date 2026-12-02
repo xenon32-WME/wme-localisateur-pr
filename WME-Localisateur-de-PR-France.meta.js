@@ -3,7 +3,7 @@
 // @homepageURL  https://github.com/xenon32-WME/wme-localisateur-pr
 // @supportURL   https://github.com/xenon32-WME/wme-localisateur-pr/issues
 // @namespace    https://www.waze.com/
-// @version      1.3.0
+// @version      1.3.1
 // @description  Localise les PR et affiche les axes IGN BD TOPO. Envoie à la Géoplateforme les critères de recherche et, si le calque PR est activé, l’emprise de la carte. Création facultative d’une note, à enregistrer par l’éditeur. Vérification de version sur GreasyFork pour les installations publiques compatibles.
 // @author       Xenon32 / OpenAI
 // @license      MIT

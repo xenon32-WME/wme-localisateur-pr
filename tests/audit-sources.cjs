@@ -15,9 +15,9 @@ const t=harness(o=>{calls.push(o);assert(replies.length);o.onload({status:200,re
   ['en','Object updates','not provided','AUTHOR']
  ]){
   t.setLanguage(lang);
-  assert(t.franceSourceSummary(r.points).includes(word));
-  assert(t.franceSourceSummary(r.points).includes('2026-03-12'));
-  assert(t.franceSourceSummary([{sourceUpdatedAt:'bad-date'}]).includes(missing));
+  assert(t.rememberFranceSourceDates(r.points).includes(word));
+  assert(t.rememberFranceSourceDates(r.points).includes('2026-03-12'));
+  assert(t.rememberFranceSourceDates([{sourceUpdatedAt:'bad-date'}]).includes(missing));
   const status=t.prIndexLoadedStatusMessage(r.points);
   assert(status.includes('2026-03-12'));assert(panel.textContent.includes('2026-03-12'));
   const descriptor=t.Core.buildPrCartoucheDescriptor({axis:'A40',prText:'≈121',side:'D',annotation:t.authorCorrectionBadge()});
@@ -25,8 +25,8 @@ const t=harness(o=>{calls.push(o);assert(replies.length);o.onload({status:200,re
   assert(svg.includes(badge));assert(svg.includes('≈121'));
   assert(descriptor.height>t.Core.buildPrCartoucheDescriptor({axis:'A40',prText:'121',side:'D'}).height);
  }
- assert(t.franceSourceSummary([...r.points,{sourceUpdatedAt:null}]).includes('1 undated'));
- assert(t.franceSourceSummary([...r.points,{sourceUpdatedAt:'2026-01-20'}]).includes('2026-01-20 → 2026-03-12'));
+ assert(t.rememberFranceSourceDates([...r.points,{sourceUpdatedAt:null}]).includes('1 undated'));
+ assert(t.rememberFranceSourceDates([...r.points,{sourceUpdatedAt:'2026-01-20'}]).includes('2026-01-20 → 2026-03-12'));
  assert(source.includes('ui.autoSelect.checked = readSetting(SETTINGS_AUTO_SELECT_KEY) === "1"'));
  const local=harness(()=>{throw Error('No local update request');},{GM_info:{scriptUpdateURL:'https://update.greasyfork.org/scripts/590425/old.user.js',script:{updateURL:'none',downloadURL:'none'}}});
  const installation=local.getGreasyForkInstallationInfo();assert.equal(installation.metaUrl,'');assert(installation.pageUrl.includes('590425'));
