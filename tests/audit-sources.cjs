@@ -20,6 +20,7 @@ const t=harness(o=>{calls.push(o);assert(replies.length);o.onload({status:200,re
   assert(t.rememberFranceSourceDates([{sourceUpdatedAt:'bad-date'}]).includes(missing));
   const status=t.prIndexLoadedStatusMessage(r.points);
   assert(status.includes('2026-03-12'));assert(panel.textContent.includes('2026-03-12'));
+  assert(panel.textContent.includes(lang === 'fr' ? 'routes numérotées ou nommées et communes' : 'numbered or named roads and municipalities'));
   const descriptor=t.Core.buildPrCartoucheDescriptor({axis:'A40',prText:'≈121',side:'D',annotation:t.authorCorrectionBadge()});
   const svg=decodeURIComponent(descriptor.dataUri.split(',')[1]);
   assert(svg.includes(badge));assert(svg.includes('≈121'));

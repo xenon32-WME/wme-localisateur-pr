@@ -90,6 +90,14 @@ const api = harness(options => {
     const empty = await api.searchPrLayerPoints([0,.45,.07,.55], otherScope,{signal});
     assert.equal(empty.points.length, 0);
     assert.equal(empty.truncated, false);
+    replies = [[polygon], []];
+    await assert.rejects(filtered([0,.45,.03,.55]), /Aucun tronçon identifié/);
+    const afterMiss = queries.length;
+    await assert.rejects(filtered([.03,.45,.07,.55]), /Aucun tronçon identifié/);
+    assert.equal(queries.length, afterMiss, 'Panning must reuse a confirmed miss');
+    api.resetPrIndexScope();
+    replies = [[polygon], [road], [marker('p1',1,a)]];
+    assert.equal((await filtered([0,.45,.03,.55])).points.length, 1);
     assert.equal(replies.length,0);
     console.log('Cxx: exact references, municipality and boundary, zero/one/two PRs, foreign homonyms and offsets PASS');
 })().catch(err=>{console.error(err);process.exitCode=1;});

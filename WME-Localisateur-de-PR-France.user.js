@@ -3,7 +3,7 @@
 // @homepageURL  https://github.com/xenon32-WME/wme-localisateur-pr
 // @supportURL   https://github.com/xenon32-WME/wme-localisateur-pr/issues
 // @namespace    https://www.waze.com/
-// @version      1.3.1
+// @version      1.3.2
 // @description  Localise les PR et affiche les axes IGN BD TOPO. Envoie à la Géoplateforme les critères de recherche et, si le calque PR est activé, l’emprise de la carte. Création facultative d’une note, à enregistrer par l’éditeur. Vérification de version sur GreasyFork pour les installations publiques compatibles.
 // @author       Xenon32 / OpenAI
 // @license      MIT
@@ -29,8 +29,8 @@
 
     const SCRIPT_ID = "wme_localisateur_pr_fr";
     const SCRIPT_NAME = "Localisateur de PR France";
-    const VERSION = "1.3.1";
-    const BUILD_ID = "20261202-ign-axis-1.3.1";
+    const VERSION = "1.3.2";
+    const BUILD_ID = "20261202-ign-axis-1.3.2";
     const SCRIPT_ICON_DATA_URI = "data:image/png;base64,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";
     const RESULT_LAYER = "wme_localisateur_pr_result";
     const RESULT_CHECKBOX = "Localisateur PR — résultat";
@@ -3454,6 +3454,7 @@
     let latestResult = null;
     let ignAxisCache = {};
     let ignAxisMapReady = false;
+    let ignAxisDrawn = false;
     let ignAxisCheckboxReady = false;
     let ignAxisVisibilityRevision = 0;
     let ignAxisQueue = Promise.resolve();
@@ -3559,7 +3560,7 @@
             textSearchPlaceholder: "Ex. D1084 — travaux du PR 35+250 au PR 37+1350",
             textSearchAction: "Analyser et rechercher",
             sourceInfoTitle: "Sources et confidentialité",
-            franceSourceInfo: "France : IGN BD TOPO® v3 — points de repère, tronçons routiers et sections de repérage, consultés directement sur le WFS officiel data.geopf.fr. Licence Ouverte Etalab 2.0, © IGN. Les coordonnées source ne sont pas modifiées. A40 (01), PR 120 à 122 et positions intermédiaires entre 119 et 123 : le calque, la localisation et les notes utilisent une position corrigée, estimée sur WME ; les coordonnées IGN d’origine restent consultables dans le détail des résultats. Les positions intermédiaires et projections WME sont calculées localement. Ce script n’est pas un service officiel IGN.",
+            franceSourceInfo: "France : IGN BD TOPO® v3 — points de repère, sections de points de repère, tronçons de route, routes numérotées ou nommées et communes, consultés directement sur le WFS officiel data.geopf.fr. Licence Ouverte Etalab 2.0, © IGN. Les coordonnées source ne sont pas modifiées. A40 (01), PR 120 à 122 et positions intermédiaires entre 119 et 123 : le calque, la localisation et les notes utilisent une position corrigée, estimée sur WME ; les coordonnées IGN d’origine restent consultables dans le détail des résultats. Les positions intermédiaires et projections WME sont calculées localement. Ce script n’est pas un service officiel IGN.",
             sourceServerInfo: "Données routières : API officielle IGN, consultée directement. Les requêtes transmettent les critères de recherche ou l’emprise cartographique, sans pseudonyme Waze ni identifiant d’objet WME.",
             connectionPrivacyInfo: "Connexion : l’IGN reçoit l’adresse IP et les critères utiles dans les URL HTTPS. Les requêtes omettent les cookies et refusent les redirections. L’IGN peut conserver des journaux selon ses propres règles.",
             localPrivacyInfo: "Stockage local : Tampermonkey conserve les préférences du panneau, des calques, de la langue et le cache de vérification de version. Le Localisateur ne conserve pas d’historique de recherches. Ses requêtes externes n’envoient pas de cookies. Une recherche de mise à jour GreasyFork est possible uniquement depuis une installation associée à une URL GreasyFork reconnue, au plus une fois toutes les 24 heures. La création d’une note de carte WME exige une action de votre part.",
@@ -3628,7 +3629,7 @@
             textSearchPlaceholder: "E.g. D1084 — works from PR 35+250 to PR 37+800",
             textSearchAction: "Parse and search",
             sourceInfoTitle: "Sources and privacy",
-            franceSourceInfo: "France: IGN BD TOPO® v3 reference points, road segments and reference sections, read directly from the official data.geopf.fr WFS. Etalab Open Licence 2.0, © IGN. Source coordinates are not modified. A40 (01), PR 120 to 122 and intermediate positions between 119 and 123: the layer, location results and map notes use a corrected position estimated on WME; the original IGN coordinates remain available in the result details. Intermediate positions and WME projections are calculated locally. This script is not an official IGN service.",
+            franceSourceInfo: "France: IGN BD TOPO® v3 reference points, reference sections, road segments, numbered or named roads and municipalities, read directly from the official data.geopf.fr WFS. Etalab Open Licence 2.0, © IGN. Source coordinates are not modified. A40 (01), PR 120 to 122 and intermediate positions between 119 and 123: the layer, location results and map notes use a corrected position estimated on WME; the original IGN coordinates remain available in the result details. Intermediate positions and WME projections are calculated locally. This script is not an official IGN service.",
             sourceServerInfo: "Road data: direct access to the official IGN API. Requests contain search criteria or map bounds, without Waze usernames or WME object IDs.",
             connectionPrivacyInfo: "Connection: IGN receives the IP address and required criteria in HTTPS URLs. Cookies are omitted and redirects rejected. IGN may retain logs under its own policies.",
             localPrivacyInfo: "Local storage: Tampermonkey stores panel, layer and language preferences and the version-check cache. The Locator does not maintain a search history. External requests do not send cookies. GreasyFork updates are checked only when the installation has a recognized GreasyFork URL, at most once every 24 hours. WME map notes are created only on user action.",
@@ -3896,7 +3897,10 @@
         if (ui.mapCommentOpen) ui.mapCommentOpen.textContent = tr("addNote");
         if (ui.copy) ui.copy.textContent = tr("copyPermalink");
         if (ui.permalink) ui.permalink.textContent = tr("openPermalink");
-        if (ui.clearResult) ui.clearResult.textContent = tr("clearResult");
+        if (ui.clearResult) {
+            ui.clearResult.textContent = tr("clearResult");
+            ui.clearResult.title = sourceUiText("Effacer la localisation et le tracé IGN", "Clear the location and IGN road overlay");
+        }
         applyCustomizationLanguageUi();
 
         if (ui.routeTabsContainer) ui.routeTabsContainer.hidden = false;
@@ -4347,7 +4351,16 @@
         return "";
     }
 
+    function updateResultActions() {
+        if (!ui?.resultActions) return;
+        const hasLocation = ui.result && !ui.result.hidden && latestResult;
+        ui.resultActions.hidden = !hasLocation && !ignAxisDrawn;
+        ui.resultActions.classList?.toggle("wme-pr-axis-only", !hasLocation);
+        if (ui.clearResult) ui.clearResult.disabled = locateInProgress;
+    }
+
     function updateSearchActions() {
+        updateResultActions();
         if (!ui?.drawWhole) return;
         const scope = searchScopeIssue();
         const first = ui.pr.value.trim();
@@ -7280,6 +7293,7 @@
     async function readMunicipalData(mode, scope, signal, cache) {
         const { axis, commune, department } = scope;
         if (mode === "index" && cache.index) return cache.index;
+        if (cache.missingRoad) throw new Error(tr("communeRoadMissing"));
         if (!cache.boundary) cache.boundary = await municipalBoundary(commune, signal);
         const digits = axis.match(/\d+/)[0];
         const candidate = ignLiteral("%" + digits + "%");
@@ -7292,7 +7306,11 @@
             const roads = rows.filter(f => matchesMunicipalRoad(f.properties, commune.code, axis));
             const lines = roads.map(ignAxisCoordinates);
             cache.wholeDates = sourceDateRange(roads, f => f.properties.date_modification);
-            if (!lines.length) throw new Error(tr("communeRoadMissing"));
+            if (!lines.length) {
+                // Cache only a completed lookup for this PR filter. Manual searches can retry.
+                if (mode === "index" && !signal?.aborted) cache.missingRoad = true;
+                throw new Error(tr("communeRoadMissing"));
+            }
             cache.whole = lines;
         }
         if (mode === "whole") return cache.whole;
@@ -7798,13 +7816,20 @@
         }
     }
 
+    async function removeIgnAxisFeatures() {
+        if (!ignAxisMapReady) return;
+        await sdk.Map.removeAllFeaturesFromLayer({ layerName: IGN_AXIS_LAYER });
+        ignAxisDrawn = false;
+        updateResultActions();
+    }
+
     function cancelPendingAxis() {
         const request = ignAxisRequest;
         if (!request) return;
         request.abort();
         setStatus("");
         if (ignAxisMapReady) observeAsync(queueIgnAxis(() => {
-            if (!ignAxisRequest || ignAxisRequest === request) return sdk.Map.removeAllFeaturesFromLayer({layerName: IGN_AXIS_LAYER});
+            if (!ignAxisRequest || ignAxisRequest === request) return removeIgnAxisFeatures();
         }), "annulation du tracé");
     }
 
@@ -7819,7 +7844,7 @@
         try {
             // Clear the previous reference even when the new search fails.
             await queueIgnAxis(async () => {
-                if (!signal.aborted && ignAxisMapReady) await sdk.Map.removeAllFeaturesFromLayer({ layerName: IGN_AXIS_LAYER });
+                if (!signal.aborted) await removeIgnAxisFeatures();
             });
             if (signal.aborted) return;
             const network = searchRouteType;
@@ -7887,6 +7912,7 @@
                 await ensureIgnAxisLayer();
                 if (signal.aborted) return;
                 await sdk.Map.addFeaturesToLayer({ layerName: IGN_AXIS_LAYER, features });
+                ignAxisDrawn = true;
                 if (signal.aborted) return;
                 if (ignAxisVisibilityRevision === visibilityRevision) {
                     await sdk.LayerSwitcher.setLayerCheckboxChecked({ name: IGN_AXIS_CHECKBOX, isChecked: true });
@@ -7912,7 +7938,7 @@
                 setStatus(error.message || String(error), "error");
                 controller.abort();
                 if (ignAxisMapReady) await queueIgnAxis(async () => {
-                    if (ignAxisRequest === controller) await sdk.Map.removeAllFeaturesFromLayer({ layerName: IGN_AXIS_LAYER });
+                    if (ignAxisRequest === controller) await removeIgnAxisFeatures();
                 }).catch(cleanupError => console.warn(SCRIPT_NAME, cleanupError));
             }
         } finally {
@@ -8536,6 +8562,16 @@
         return segmentIds;
     }
 
+    async function clearDisplayedResults() {
+        ignAxisRequest?.abort();
+        try {
+            await Promise.all([clearResult(), queueIgnAxis(removeIgnAxisFeatures)]);
+        } catch (error) {
+            updateResultActions();
+            setStatus(error.message || String(error), "error");
+        }
+    }
+
     async function clearResult() {
         latestResult = null;
         const generation = ++resultRenderRevision;
@@ -8556,7 +8592,7 @@
         if (ui?.resultTitle) ui.resultTitle.textContent = "";
         if (ui?.resultDetails) ui.resultDetails.textContent = "";
         if (ui?.permalink) ui.permalink.href = "#";
-        setStatus("Résultat vidé.", "info");
+        setStatus(sourceUiText("Résultat vidé.", "Result cleared."), "info");
         await task;
     }
 
@@ -9169,6 +9205,8 @@
             .wme-pr-axis-filter-banner[hidden] { display: none !important; }
             .wme-pr-axis-filter-banner strong { min-width: 0; overflow-wrap: anywhere; }
             .wme-pr-axis-filter-banner .wme-pr-button { width: auto; flex: 0 0 auto; min-height: 28px; padding: 4px 6px; font-size: 11px; }
+            .wme-pr-axis-only > :not(#wme-pr-clear-result) { display: none; }
+            .wme-pr-axis-only > #wme-pr-clear-result { grid-column: 1 / -1; }
             .wme-pr-result-actions[hidden] { display: none !important; }
             .wme-pr-result-actions .wme-pr-button { width: 100%; height: 38px; min-height: 38px; min-width: 0; padding: 0 4px; white-space: nowrap; font-size: 9px; line-height: 1; }
             .wme-pr-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
@@ -9981,7 +10019,7 @@
         ui.saveAppearance.addEventListener("click", () => observeAsync(saveAppearance(), "enregistrement apparence"));
         ui.resetAppearance.addEventListener("click", () => observeAsync(resetAppearance(), "réinitialisation apparence"));
         ui.copy.addEventListener("click", () => observeAsync(copyPermalink(), "permalink"));
-        ui.clearResult.addEventListener("click", clearResult);
+        ui.clearResult.addEventListener("click", clearDisplayedResults);
         ui.mapCommentOpen.addEventListener("click", openMapCommentEditor);
         ui.mapCommentCancel.addEventListener("click", closeMapCommentEditor);
         ui.mapCommentCreate.addEventListener("click", () => observeAsync(createMapCommentFromResult(), "création de note"));

@@ -1,4 +1,4 @@
-# Sources — WME Localisateur de PR France 1.3.1
+# Sources — WME Localisateur de PR France 1.3.2
 
 ## Références officielles
 
