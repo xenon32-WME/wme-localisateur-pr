@@ -1,4 +1,4 @@
-# Confidentialité et accès réseau — 1.3.1
+# Confidentialité et accès réseau — 1.3.2
 
 ## Données routières
 

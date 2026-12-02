@@ -60,6 +60,14 @@ const road = number => ({type:'Feature',properties:{cleabs:'id-'+number,cpx_nume
     assert.equal(visible,false);
     await api.showIgnAxis('whole');
     assert(visible); assert.equal(pending.length,2);
+    ui.resultActions = {};
+    const filterBefore = api.getFilter();
+    await api.clearDisplayedResults();
+    assert.equal(features.length, 0);
+    assert.equal(ui.resultActions.hidden, true);
+    assert.equal(api.getFilter(), filterBefore);
+    await api.showIgnAxis('whole');
+    assert.equal(ui.resultActions.hidden, false);
     await api.showIgnAxis('range');
     assert.equal(features.length,0);
     assert.match(ui.status.textContent,/deuxième PR/);

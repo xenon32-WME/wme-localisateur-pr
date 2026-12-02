@@ -1,10 +1,10 @@
-# WME Localisateur de PR France — 1.3.1
+# WME Localisateur de PR France — 1.3.2
 
-Version **1.3.1** du 2 décembre 2026. Localisation des points repères routiers français et affichage des tracés IGN dans Waze Map Editor. Interface en **français et anglais**.
+Version **1.3.2** du 2 décembre 2026. Localisation des points repères routiers français et affichage des tracés IGN dans Waze Map Editor. Interface en **français et anglais**.
 
 ## Installation
 
-1. Télécharger et extraire l’archive [Localisateur_PR_France_1.3.1.zip](dist/Localisateur_PR_France_1.3.1.zip).
+1. Télécharger et extraire l’archive [Localisateur_PR_France_1.3.2.zip](dist/Localisateur_PR_France_1.3.2.zip).
 2. Installer `WME-Localisateur-de-PR-France.user.js` à la place de l’ancienne version.
 3. Ne conserver qu’une installation active et recharger WME.
 4. Autoriser `data.geopf.fr` si le gestionnaire le demande.
@@ -21,6 +21,8 @@ Choisir le réseau, puis remplir les champs. Les quatre boutons sous la saisie s
 | **Afficher uniquement les PR de cet axe** | Le numéro d’axe et son périmètre suffisent. Le filtre du calque des points repères est accessible directement. **Afficher tous les PR** retire le filtre actif au même endroit. |
 | **Tracer l’axe entier** | Le numéro d’axe et son périmètre suffisent. Cette action ignore les PR, même si leur saisie est en cours. |
 | **Tracer entre deux PR** | Deux positions distinctes au format `36+000` ou `36+1350`. L’ordre inverse est accepté. |
+
+**Vider le résultat** retire la localisation et le tracé IGN, y compris les liaisons. Le filtre du calque PR reste actif. Le bouton est aussi disponible après un tracé seul.
 
 Les deux actions de tracé conservent le centre et le zoom de WME. La touche Entrée dans les champs lance **Localiser** si les informations sont suffisantes. Les autres actions sont accessibles par tabulation. Le calque **Localisateur PR — axe IGN** masque ou réaffiche le tracé chargé.
 
@@ -70,7 +72,7 @@ Voir [Sources](docs/SOURCES.md), [Confidentialité](docs/CONFIDENTIALITE.md) et 
 
 ## Développement et distribution
 
-[Note de mise à jour 1.2.7 → 1.3.1](CHANGELOG.md) · [Fiche du script sur Greasy Fork](https://greasyfork.org/fr/scripts/590425) · [Discussion et retours des éditeurs](https://www.waze.com/discuss/t/409725).
+[Note de mise à jour 1.2.7 → 1.3.2](CHANGELOG.md) · [Fiche du script sur Greasy Fork](https://greasyfork.org/fr/scripts/590425) · [Discussion et retours des éditeurs](https://www.waze.com/discuss/t/409725).
 
 ```sh
 node --check WME-Localisateur-de-PR-France.user.js
